@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="style.css?v=93">
-  <link rel="stylesheet" href="search.css?v=93">
+  <link rel="stylesheet" href="style.css?v=94">
+  <link rel="stylesheet" href="search.css?v=94">
 </head>
 <body>
   <a class="skip" href="#about" id="skip-link">Skip to content</a>
@@ -85,6 +85,21 @@
       </div>
       <div class="wrap">
         <ul class="pbanners" id="banners"></ul>
+      </div>
+    </section>
+
+    <!-- Latest Resources: filled by home-resources.js, stays hidden until something is published -->
+    <section class="section lr-section" id="latest-resources" aria-labelledby="lr-h" hidden>
+      <div class="wrap">
+        <header class="lr-head reveal">
+          <div class="lr-head-text">
+            <p class="eyebrow">From my work</p>
+            <h2 id="lr-h">Latest Resources</h2>
+            <p class="sec-sub">Game analyses, design documents and experiments from my work in games.</p>
+          </div>
+          <a class="lr-all" id="lr-all" href="resources/">Explore All Resources <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </header>
+        <ul class="lr-grid" id="lr-grid"></ul>
       </div>
     </section>
 
@@ -300,12 +315,13 @@
     </div>
   </footer>
 
-  <script src="content.js?v=93"></script>
-  <script src="script.js?v=93"></script>
-  <script src="content/resources.js?v=93"></script>
-  <script src="resources-core.js?v=93"></script>
-  <script src="search.js?v=93"></script>
-  <script src="analytics.js?v=93"></script>
-  <script type="module" src="cv.js?v=93"></script>
+  <script src="content.js?v=94"></script>
+  <script src="script.js?v=94"></script>
+  <script src="content/resources.js?v=94"></script>
+  <script src="resources-core.js?v=94"></script>
+  <script src="home-resources.js?v=94"></script>
+  <script src="search.js?v=94"></script>
+  <script src="analytics.js?v=94"></script>
+  <script type="module" src="cv.js?v=94"></script>
 </body>
 </html>

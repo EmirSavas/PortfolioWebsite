@@ -23,7 +23,8 @@ const ITEMS = DATA.items || [];
 const PUBLISHED = new Set(ITEMS.filter(r => r.status === "published").map(r => r.id));
 
 let errors = 0, warnings = 0;
-function err(id, msg) { errors++; console.log("  ERROR   " + id + ": " + msg); }
+const broken = new Set(); // resources with errors get no page (the site skips them too)
+function err(id, msg) { errors++; broken.add(id); console.log("  ERROR   " + id + ": " + msg); }
 function wrn(id, msg) { warnings++; console.log("  warning " + id + ": " + msg); }
 function isRemote(p) { return /^(https?:)?\/\//i.test(p) || /^data:/i.test(p); }
 function fileOk(id, where, p) {
@@ -131,6 +132,7 @@ const dir = path.join(ROOT, "resources");
 let wrote = 0, removed = 0;
 if (!CHECK_ONLY) {
   ITEMS.filter(r => r.status === "published" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.id || "")).forEach(r => {
+    if (broken.has(r.id)) { console.log("  skipped resources/" + r.id + "/ (fix the errors above first)"); return; }
     const d = path.join(dir, r.id);
     fs.mkdirSync(d, { recursive: true });
     const html = TEMPLATE.split("{{ID}}").join(r.id).split("{{TITLE}}").join(esc(r.title)).split("{{DESC}}").join(esc(r.summary || r.subtitle || r.title));
@@ -140,10 +142,10 @@ if (!CHECK_ONLY) {
   // remove generated pages whose resource is gone or back to draft (hand-made folders are never touched)
   fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).forEach(e => {
     const f = path.join(dir, e.name, "index.html");
-    if (PUBLISHED.has(e.name) || !fs.existsSync(f) || !fs.readFileSync(f, "utf8").includes(MARK)) { return; }
+    if ((PUBLISHED.has(e.name) && !broken.has(e.name)) || !fs.existsSync(f) || !fs.readFileSync(f, "utf8").includes(MARK)) { return; }
     fs.unlinkSync(f);
     if (!fs.readdirSync(path.join(dir, e.name)).length) { fs.rmdirSync(path.join(dir, e.name)); }
-    console.log("  removed resources/" + e.name + "/ (not published)");
+    console.log("  removed resources/" + e.name + "/ (not published or has errors)");
     removed++;
   });
 }
