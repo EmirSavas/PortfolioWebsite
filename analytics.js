@@ -50,16 +50,19 @@
     if (t.id === "ct-copy") { return send("contact_email_copy"); }
     if (t.id === "ct-in") { return send("contact_linkedin_click"); }
     if (t.matches(".back")) { return send("project_back", { project: project }); }
-    if (t.matches(".gal-item.is-video")) { return send("project_video_play", { project: project }); }
-    if (t.matches(".gal-item")) { return send("project_gallery_open", { project: project }); }
-    if (t.closest(".plinks")) { return send("project_link_click", { project: project, link: label }); }
+    if (t.matches(".pgal-card")) { return send("project_gallery_open", { project: project }); }
+    if (t.matches(".pvid-full")) { return send("project_video_fullscreen", { project: project }); }
+    if (t.matches(".pvid-mute") && t.getAttribute("aria-pressed") === "true") { return send("project_video_unmute", { project: project }); }
+    if (t.matches(".pvid-play")) { return send("project_video_play", { project: project }); }
+    if (t.matches(".store-badge") || t.closest(".plinks")) { return send("project_link_click", { project: project, link: label }); }
     if (t.target === "_blank" && /^https?:/.test(href)) { return send("outbound_click", { to: href.replace(/^https?:\/\//, "").slice(0, 80) }); }
   }, true);
 
   /* Which sections were actually looked at (once per visit each) */
   if ("IntersectionObserver" in window && !project) {
     var seen = {}, timers = {};
-    // a section counts as "looked at" only after it stays on screen for ~1.2 s, so scrolling past it does not count
+    // a section counts as "looked at" once it covers the middle of the screen for ~1.2 s, so scrolling past it does not count.
+    // (a plain "40% visible" rule never fired for sections taller than the screen, like Experience)
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var id = e.target.id;
@@ -67,7 +70,7 @@
           timers[id] = setTimeout(function () { seen[id] = 1; send("section_view", { section: id }); }, 1200);
         } else if (!e.isIntersecting && timers[id]) { clearTimeout(timers[id]); timers[id] = 0; }
       });
-    }, { threshold: 0.4 });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
     ["top", "about", "projects", "experience", "cv", "contact"].forEach(function (id) {
       var n = document.getElementById(id);
       if (n) { io.observe(n); }
