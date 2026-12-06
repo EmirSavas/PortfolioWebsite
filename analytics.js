@@ -18,7 +18,13 @@
   var isBot = navigator.webdriver === true ||
     /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|python|curl|wget|phantom|puppeteer|playwright|selenium/i.test(ua) ||
     (screen.width === 800 && screen.height === 600);
-  window.__umamiBeforeSend = function (type, payload) { return isBot ? null : payload; };
+  // Search queries stay private: the /search/?q=... address is sent without the query (also as a referrer)
+  function stripSearch(u) { return typeof u === "string" ? u.replace(/(\/search\/?)\?[^#]*/, "$1") : u; }
+  window.__umamiBeforeSend = function (type, payload) {
+    if (isBot) { return null; }
+    if (payload) { payload.url = stripSearch(payload.url); payload.referrer = stripSearch(payload.referrer); }
+    return payload;
+  };
 
   var queue = [];
   function send(name, data) {

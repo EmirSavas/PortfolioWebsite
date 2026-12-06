@@ -138,12 +138,19 @@
   var A = T.about;
   $("about-h").textContent = A.heading;
 
+  // Anchor ids used by the site search (#about-..., #xp-..., #core-...). search.js builds the same ids with the same rule.
+  var ANCHOR_FOLD = { "ı": "i", "İ": "i", "ş": "s", "ğ": "g", "ü": "u", "ö": "o", "ç": "c", "Ş": "s", "Ğ": "g", "Ü": "u", "Ö": "o", "Ç": "c" };
+  function anchorSlug(s) {
+    return String(s).replace(/[ıİşğüöçŞĞÜÖÇ]/g, function (c) { return ANCHOR_FOLD[c]; }).toLowerCase().replace(/[^a-z0-9#+/]+/g, " ")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   A.steps.forEach(function (st, i) {
     var body = el("div", { class: "ab-body" }, [
       el("h3", { text: st.title }),
       highlight(el("p", { class: "ab-text" }), st.text, st.highlights)
     ]);
-    var li = el("li", { class: "ab-step reveal" }, [el("span", { class: "ab-num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }), body]);
+    var li = el("li", { class: "ab-step reveal", id: "about-" + anchorSlug(st.title) }, [el("span", { class: "ab-num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }), body]);
     li.style.setProperty("--d", i * 220 + "ms");
     $("about-steps").appendChild(li);
   });
@@ -171,8 +178,8 @@
     });
     return ul;
   }
-  function glanceCard(iconKey, label, content, n) {
-    var card = el("section", { class: "gl-card reveal" }, [
+  function glanceCard(iconKey, label, content, n, id) {
+    var card = el("section", { class: "gl-card reveal", id: id }, [
       el("div", { class: "gl-top" }, [icon(iconKey), el("h4", { text: label })]),
       content
     ]);
@@ -188,9 +195,9 @@
     ]),
     el("span", { class: "gl-years", text: G.education.years })
   ]);
-  $("glance-list").appendChild(glanceCard("cap", G.educationLabel, edu, 0));
-  $("glance-list").appendChild(glanceCard("code", G.toolkitLabel, chips(G.toolkit), 1));
-  $("glance-list").appendChild(glanceCard("layers", G.expertiseLabel, chips(G.expertise), 2));
+  $("glance-list").appendChild(glanceCard("cap", G.educationLabel, edu, 0, "about-education"));
+  $("glance-list").appendChild(glanceCard("code", G.toolkitLabel, chips(G.toolkit), 1, "about-toolkit"));
+  $("glance-list").appendChild(glanceCard("layers", G.expertiseLabel, chips(G.expertise), 2, "about-expertise"));
 
   $("how-label").textContent = A.how.label;
   A.how.items.forEach(function (it, i) {
@@ -269,13 +276,13 @@
       list
     ]);
     var node = el("span", { class: "jn", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") });
-    $("journey").appendChild(el("li", { class: "jitem reveal" + (it.level === "primary" ? " is-primary" : "") }, [node, card]));
+    $("journey").appendChild(el("li", { class: "jitem reveal" + (it.level === "primary" ? " is-primary" : ""), id: "xp-" + anchorSlug(it.company + " " + it.role) }, [node, card]));
   });
   $("core-h").textContent = X.core.heading;
   X.core.items.forEach(function (x) {
     var ico = el("span", { class: "exp-ico" });
     ico.appendChild(svg(XICONS[x.icon] || ICONS[x.icon] || ICONS.bulb));
-    $("core-list").appendChild(el("li", { class: "exp-item" }, [
+    $("core-list").appendChild(el("li", { class: "exp-item", id: "core-" + anchorSlug(x.title) }, [
       ico,
       el("div", {}, [el("div", { class: "exp-title", text: x.title }), el("p", { class: "exp-text", text: x.text })])
     ]));
@@ -529,6 +536,13 @@
   var lastHash = null, holdHash = false;
   function syncHash(href) {
     if (holdHash || href === lastHash || !window.history || !history.replaceState) { return; }
+    // a deeper anchor from search (#xp-..., #about-...) stays in the address while that card is on screen
+    var deep = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    var sec = document.getElementById(href.slice(1));
+    if (deep && sec && deep !== sec && sec.contains(deep)) {
+      var r = deep.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) { return; }
+    }
     lastHash = href;
     var url = location.pathname + location.search + (href === "#top" ? "" : href);
     try { history.replaceState(history.state, "", url); } catch (e) { /* ignore */ }
