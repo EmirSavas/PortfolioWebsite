@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources | Emir Savaş</title>
+  <meta name="description" content="A growing collection of game analyses, design documents, prototypes and research by Emir Savaş.">
+  <meta name="theme-color" content="#0a0e1f">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="../style.css?v=92">
+  <link rel="stylesheet" href="../search.css?v=92">
+  <link rel="stylesheet" href="../resources.css?v=92">
+</head>
+<body class="resources-page">
+  <a class="skip" href="#rs-main" id="skip-link">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../" id="brand">
+      <img class="brand-mark" src="../assets/brand/es-logo-nav.png" alt="" width="46" height="24" aria-hidden="true">
+      <span id="brand-name">Emir Savaş</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+
+  <main class="rs-main" id="rs-main">
+    <div class="rs-bg" aria-hidden="true"><span class="rs-glow rs-glow-a"></span><span class="rs-glow rs-glow-b"></span><span class="rs-grid"></span></div>
+    <div class="wrap rs-wrap">
+      <header class="rs-head">
+        <p class="eyebrow rs-eyebrow">My work &amp; research</p>
+        <h1 class="rs-title">Resources</h1>
+        <p class="rs-desc">A growing collection of game analyses, design documents, prototypes and research.</p>
+      </header>
+
+      <div class="rs-controls" id="rs-controls" hidden>
+        <form class="rs-search" id="rs-search" role="search" action="./" method="get">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.200-4.200"/></svg>
+          <label class="sr-only" for="rs-q">Search resources</label>
+          <input id="rs-q" name="q" type="search" placeholder="Search resources..." autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </form>
+        <div class="rs-filters" id="rs-filters" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <p class="sr-only" id="rs-status" aria-live="polite"></p>
+      <div id="rs-featured"></div>
+      <ul class="rs-grid-list" id="rs-list"></ul>
+      <div class="rs-more" id="rs-more" hidden>
+        <p class="rs-more-count" id="rs-more-count"></p>
+        <button type="button" class="btn rs-more-btn" id="rs-more-btn">Load more</button>
+      </div>
+      <div id="rs-state"></div>
+      <noscript><p>This page needs JavaScript. <a href="../">Back to the portfolio</a></p></noscript>
+    </div>
+  </main>
+
+  <script src="../content.js?v=92"></script>
+  <script src="../content/resources.js?v=92"></script>
+  <script src="../resources-core.js?v=92"></script>
+  <script src="../resources-archive.js?v=92"></script>
+  <script src="../search.js?v=92"></script>
+  <script src="../analytics.js?v=92"></script>
+</body>
+</html>

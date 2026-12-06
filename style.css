@@ -927,6 +927,8 @@ dialog::backdrop { background: rgba(5, 8, 20, 0.78); backdrop-filter: blur(3px);
 .ct-foot { position: relative; margin-top: clamp(1.5rem, 3vw, 2.25rem); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; }
 .ct-copyright, .ct-tag { margin: 0; font-size: var(--step--1); color: var(--muted); }
 .ct-foot::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: var(--line); }
+.ct-foot .ct-res { margin-left: auto; } /* "Resources" link, added by resources-core.js only when something is published */
+.ct-res:hover { color: var(--accent); }
 .ct-tag { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; transition: color 0.25s; }
 .ct-tag svg { width: 1rem; height: 1rem; transition: transform 0.25s var(--ease); }
 .ct-tag:hover, .ct-tag:focus-visible { color: var(--accent); }
