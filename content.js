@@ -700,6 +700,7 @@ window.SITE = {
       playVideo: "Play video",
       mute: "Mute",
       unmute: "Unmute",
+      fullScreen: "Full screen",
       enlarge: "enlarge",
       screenshot: "Screenshot",
       gameScreenshots: "Game Screenshots",

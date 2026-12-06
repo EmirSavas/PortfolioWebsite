@@ -213,6 +213,7 @@
 
   /* ---------- Gameplay video: portrait, left column ---------- */
   var SPEAKER_ON = S('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>');
+  var EXPAND = S('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
   var SPEAKER_OFF = S('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>');
   var posterSrc = p.videoPoster || (shots[1] || shots[0] || "");
   var media = el("div", { class: "pfeat-media" }, [el("div", { class: "pvid-glow", "aria-hidden": "true" })]);
@@ -234,7 +235,8 @@
 
     var mute = el("button", { type: "button", class: "pvid-mute", "aria-label": T.ui.unmute, "aria-pressed": "true" }, [svg(SPEAKER_OFF)]);
     var play = el("button", { type: "button", class: "pvid-play", "aria-label": T.ui.playVideo, hidden: "" }, [icon("play")]);
-    var frame = el("div", { class: "pvid-frame" }, [video, mute, play]);
+    var full = el("button", { type: "button", class: "pvid-full", "aria-label": T.ui.fullScreen }, [svg(EXPAND)]);
+    var frame = el("div", { class: "pvid-frame" }, [video, full, mute, play]);
     media.appendChild(frame);
 
     var wanted = false;
@@ -243,12 +245,42 @@
       if (r && r.catch) { r.catch(function () { play.hidden = false; }); }
     }
     play.addEventListener("click", function () { play.hidden = true; wanted = true; tryPlay(); });
+    // big portrait viewer (same idea as the screenshot lightbox); sound state is shared with the inline player
+    var bigVideo = el("video", { class: "vb-video", loop: "", playsinline: "", preload: "none", "aria-label": p.title + " gameplay video" });
+    bigVideo.loop = true; bigVideo.playsInline = true; bigVideo.setAttribute("webkit-playsinline", "");
+    var bigMute = el("button", { type: "button", class: "pvid-mute", "aria-label": T.ui.unmute, "aria-pressed": "true" }, [svg(SPEAKER_OFF)]);
+    var bigClose = el("button", { type: "button", class: "dlg-close" }, [document.createTextNode(T.ui.close)]);
+    var box = el("dialog", { id: "vidbox", "aria-label": p.title + " gameplay video" }, [bigClose, el("div", { class: "vb-frame" }, [bigVideo, bigMute])]);
+    document.body.appendChild(box);
+    function setMuted(m) {
+      video.muted = m; bigVideo.muted = m;
+      [mute, bigMute].forEach(function (b) {
+        b.setAttribute("aria-pressed", m ? "true" : "false");
+        b.setAttribute("aria-label", m ? T.ui.unmute : T.ui.mute);
+        b.replaceChildren(svg(m ? SPEAKER_OFF : SPEAKER_ON));
+      });
+    }
     mute.addEventListener("click", function () {
-      video.muted = !video.muted;
-      mute.setAttribute("aria-pressed", video.muted ? "true" : "false");
-      mute.setAttribute("aria-label", video.muted ? T.ui.unmute : T.ui.mute);
-      mute.replaceChildren(svg(video.muted ? SPEAKER_OFF : SPEAKER_ON));
+      setMuted(!video.muted);
       if (video.paused && wanted) { tryPlay(); }
+    });
+    bigMute.addEventListener("click", function () { setMuted(!bigVideo.muted); bigVideo.play().catch(function () {}); });
+    full.addEventListener("click", function () {
+      if (!bigVideo.getAttribute("src")) { bigVideo.src = video.currentSrc || video.src; }
+      bigVideo.muted = video.muted;
+      try { bigVideo.currentTime = video.currentTime; } catch (e) {}
+      video.pause();
+      box.showModal();
+      var r = bigVideo.play();
+      if (r && r.catch) { r.catch(function () { setMuted(true); bigVideo.play().catch(function () {}); }); }
+    });
+    bigClose.addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (e) { if (e.target === box) { box.close(); } });
+    box.addEventListener("close", function () {
+      bigVideo.pause();
+      try { video.currentTime = bigVideo.currentTime; } catch (e) {}
+      wanted = true; tryPlay();
+      full.focus({ preventScroll: true });
     });
     video.addEventListener("playing", function () { play.hidden = true; });
     video.addEventListener("loadedmetadata", function () {
