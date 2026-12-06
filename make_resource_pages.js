@@ -23,8 +23,12 @@ const ITEMS = DATA.items || [];
 const PUBLISHED = new Set(ITEMS.filter(r => r.status === "published").map(r => r.id));
 
 let errors = 0, warnings = 0;
-const broken = new Set(); // resources with errors get no page (the site skips them too)
-function err(id, msg) { errors++; broken.add(id); console.log("  ERROR   " + id + ": " + msg); }
+// Entries the site itself skips (bad id, title, category or dates) get no page either, so a card never links to a
+// missing page. Other errors (a missing image, a broken block) are reported but the page still exists: the site shows
+// a fallback for those.
+const broken = new Set();
+function fatal(id, msg) { broken.add(id); err(id, msg); }
+function err(id, msg) { errors++; console.log("  ERROR   " + id + ": " + msg); }
 function wrn(id, msg) { warnings++; console.log("  warning " + id + ": " + msg); }
 function isRemote(p) { return /^(https?:)?\/\//i.test(p) || /^data:/i.test(p); }
 function fileOk(id, where, p) {
@@ -54,13 +58,13 @@ const seen = new Set();
 console.log("Checking " + ITEMS.length + " resource(s)...");
 ITEMS.forEach((r, n) => {
   const id = String(r.id || "item " + (n + 1));
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.id || "")) { err(id, "id must be lowercase-with-dashes"); }
-  if (seen.has(r.id)) { err(id, "duplicate id"); }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.id || "")) { fatal(id, "id must be lowercase-with-dashes"); }
+  if (seen.has(r.id)) { fatal(id, "duplicate id"); }
   seen.add(r.id);
-  if (!r.title) { err(id, "missing title"); }
-  if (!CATS.has(r.category)) { err(id, "unknown category \"" + r.category + "\""); }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.publishedAt || "")) { err(id, "publishedAt must be YYYY-MM-DD"); }
-  if (r.updatedAt && !/^\d{4}-\d{2}-\d{2}$/.test(r.updatedAt)) { err(id, "updatedAt must be YYYY-MM-DD"); }
+  if (!r.title) { fatal(id, "missing title"); }
+  if (!CATS.has(r.category)) { fatal(id, "unknown category \"" + r.category + "\""); }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.publishedAt || "")) { fatal(id, "publishedAt must be YYYY-MM-DD"); }
+  if (r.updatedAt && !/^\d{4}-\d{2}-\d{2}$/.test(r.updatedAt)) { fatal(id, "updatedAt must be YYYY-MM-DD"); }
   if (r.status !== "published" && r.status !== "draft") { wrn(id, "status should be \"draft\" or \"published\" (treated as draft)"); }
   if (r.layout && r.layout !== "article" && r.layout !== "wide") { wrn(id, "layout should be \"article\" or \"wide\""); }
   if (!r.summary) { wrn(id, "no summary (used on cards and as the page description)"); }
@@ -132,7 +136,7 @@ const dir = path.join(ROOT, "resources");
 let wrote = 0, removed = 0;
 if (!CHECK_ONLY) {
   ITEMS.filter(r => r.status === "published" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.id || "")).forEach(r => {
-    if (broken.has(r.id)) { console.log("  skipped resources/" + r.id + "/ (fix the errors above first)"); return; }
+    if (broken.has(r.id)) { console.log("  skipped resources/" + r.id + "/ (the site ignores this entry until the errors above are fixed)"); return; }
     const d = path.join(dir, r.id);
     fs.mkdirSync(d, { recursive: true });
     const html = TEMPLATE.split("{{ID}}").join(r.id).split("{{TITLE}}").join(esc(r.title)).split("{{DESC}}").join(esc(r.summary || r.subtitle || r.title));

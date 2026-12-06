@@ -586,3 +586,29 @@ body.has-world[data-world="royal-words"] .topbar { --bg: #24091a; }
 
 /* hero phones fade out softly at the bottom instead of being cut by the hero edge */
 .phero { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 9rem), rgba(0, 0, 0, 0.5) calc(100% - 4rem), transparent 100%); mask-image: linear-gradient(180deg, #000 calc(100% - 9rem), rgba(0, 0, 0, 0.5) calc(100% - 4rem), transparent 100%); }
+
+/* ---------- Related Resources (after What I did; cards reuse the archive card from resources.css) ---------- */
+.prr { padding-block: 0 clamp(4rem, 8vw, 6rem); }
+.pdid:has(+ .prr) { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.prr-head { margin-bottom: clamp(1.4rem, 3vw, 2rem); }
+.prr-eyebrow { margin-bottom: 0.7rem; }
+.prr-head .slash { margin-bottom: 0.6rem; }
+.prr-sub { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 38rem; }
+.prr-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.4rem); grid-template-columns: minmax(0, 1fr); }
+.prr-item { min-width: 0; display: flex; }
+.prr-item > .rs-card { flex: 1; }
+.prr .rs-item, .prr-item { animation: none; }
+.prr-grid[data-count="1"] { max-width: 26rem; }
+@media (min-width: 40rem) {
+  .prr-grid:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prr-grid[data-count="1"] { max-width: 28rem; }
+}
+/* wide screens: always the archive card size (one third of the row), so the section never outweighs What I did */
+@media (min-width: 64rem) {
+  .prr-grid:not([data-count="1"]):not([data-count="2"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prr-grid[data-count="2"] { max-width: calc((100% - 2 * clamp(1rem, 2vw, 1.4rem)) / 3 * 2 + clamp(1rem, 2vw, 1.4rem)); }
+  .prr-grid[data-count="1"] { max-width: calc((100% - 2 * clamp(1rem, 2vw, 1.4rem)) / 3); }
+}
+.prr-feat { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #c7bdff; }
+.prr-feat svg { width: 0.85rem; height: 0.85rem; }
+.prr-grid { --accent: #33dbf0; } /* resource cards keep the Resources cyan even on projects with their own accent colour */
