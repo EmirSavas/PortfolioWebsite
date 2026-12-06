@@ -5,6 +5,21 @@
   var ID = A.umamiWebsiteId;
   if (!ID) { return; }
 
+  /* Your own visits: open emirsavas.dev/?notrack=1 once on each of your browsers/phones and they stop being counted
+     (?notrack=0 turns it back on). Umami itself reads the "umami.disabled" flag. */
+  try {
+    var nt = new URLSearchParams(location.search).get("notrack");
+    if (nt === "1") { localStorage.setItem("umami.disabled", "1"); }
+    else if (nt === "0") { localStorage.removeItem("umami.disabled"); }
+  } catch (e) { /* storage blocked: ignore */ }
+
+  /* Bots and automated browsers (link previews, crawlers, uptime/security scanners) are dropped before anything is sent */
+  var ua = navigator.userAgent || "";
+  var isBot = navigator.webdriver === true ||
+    /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|python|curl|wget|phantom|puppeteer|playwright|selenium/i.test(ua) ||
+    (screen.width === 800 && screen.height === 600);
+  window.__umamiBeforeSend = function (type, payload) { return isBot ? null : payload; };
+
   var queue = [];
   function send(name, data) {
     try {
@@ -20,12 +35,15 @@
   if (A.domains) { s.setAttribute("data-domains", A.domains); }   // ignores localhost, github.io previews, etc.
   s.setAttribute("data-exclude-hash", "true");                     // "/#projects" and "/" are the same page, not two
   s.setAttribute("data-do-not-track", "true");                     // respects the browser's Do Not Track setting
+  s.setAttribute("data-before-send", "__umamiBeforeSend");         // bot filter above
   s.onload = function () { queue.splice(0).forEach(function (q) { send(q[0], q[1]); }); };
   document.head.appendChild(s);
 
   var path = location.pathname;
   var m = path.match(/projects\/([^/]+)/);
   var project = m ? m[1] : null;
+  if (project === "ember-born") { project = "emberborn"; }          // old address, same game
+  var page = project || "home";
 
   /* Where visitors came from: ?ref=company-name on a link you send is recorded as an event */
   try {
@@ -84,24 +102,28 @@
     if (h <= 0) { return; }
     var p = Math.min(100, Math.round(window.scrollY / h * 100));
     if (p > maxDepth) { maxDepth = p; }
-    marks.forEach(function (m) { if (p >= m && !sent[m]) { sent[m] = 1; send("scroll_depth", { depth: m, page: project || "home" }); } });
+    // page_depth combines both, so Umami's Properties view can show "blast-defence 75%" etc. directly
+    marks.forEach(function (m) { if (p >= m && !sent[m]) { sent[m] = 1; send("scroll_depth", { depth: m, page: page, page_depth: page + " " + m + "%" }); } });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  var lastBucket = "", visible = 0, since = document.visibilityState === "visible" ? Date.now() : 0, reported = false;
-  function report() {
-    if (reported) { return; }
-    if (since) { visible += Date.now() - since; since = 0; }
-    var sec = Math.round(visible / 1000);
-    if (sec < 3) { return; }
-    var bucket = sec < 10 ? "3-10s" : sec < 30 ? "10-30s" : sec < 60 ? "30-60s" : sec < 180 ? "1-3min" : "3min+";
-    if (bucket === lastBucket) { return; }   // already reported this length of stay
-    lastBucket = bucket;
-    send("time_on_page", { page: project || "home", time: bucket });
+  /* Time on page as milestones (like scroll depth): "reached 10s", "reached 30s"...
+     Each one is sent once per page view, while the visitor is still on the page, so nothing is lost when they leave
+     and nobody is counted twice. Only time with the tab actually visible counts. */
+  var MILESTONES = [[10, "10s"], [30, "30s"], [60, "1min"], [180, "3min"], [300, "5min"]];
+  var visible = 0, since = document.visibilityState === "visible" ? Date.now() : 0, next = 0, tick = 0;
+  function check() {
+    var ms = visible + (since ? Date.now() - since : 0);
+    while (next < MILESTONES.length && ms >= MILESTONES[next][0] * 1000) {
+      var label = MILESTONES[next][1];
+      send("time_on_page", { page: page, time: label, page_time: page + " " + label });
+      next++;
+    }
+    if (next >= MILESTONES.length) { clearInterval(tick); }
   }
+  tick = setInterval(function () { if (since) { check(); } }, 1000);
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") { report(); }
-    else { since = Date.now(); }
+    if (document.visibilityState === "hidden") { if (since) { visible += Date.now() - since; since = 0; } }
+    else if (!since) { since = Date.now(); }
   });
-  window.addEventListener("pagehide", report);
 })();
