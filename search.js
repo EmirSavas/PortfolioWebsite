@@ -19,6 +19,7 @@
   var me = document.currentScript;
   var ROOT = me && me.src ? me.src.replace(/[^\/]*$/, "") : "/";
   var SEARCH_URL = ROOT + "search/";
+  var VERSION = me && /[?&]v=(\d+)/.test(me.src) ? me.src.match(/[?&]v=(\d+)/)[1] : "";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =====================================================================
@@ -143,13 +144,15 @@
     skill: { label: "Skill", group: "skills", rank: 0.2 },
     tool: { label: "Tool", group: "skills", rank: 0.2 },
     about: { label: "About", group: "about", rank: 0.1 },
-    education: { label: "Education", group: "about", rank: 0.1 }
+    education: { label: "Education", group: "about", rank: 0.1 },
+    resource: { label: "Resource", group: "resources", rank: 0.35 }
   };
   var GROUPS = [
     { id: "projects", label: "Projects" },
     { id: "experience", label: "Experience" },
     { id: "skills", label: "Skills & Expertise" },
-    { id: "about", label: "About & Education" }
+    { id: "about", label: "About & Education" },
+    { id: "resources", label: "Resources" }
   ];
   // Field weights: a word in a title counts far more than the same word deep inside a bullet point
   var W = { title: 10, keywords: 7, meta: 5, description: 3, content: 2 };
@@ -269,10 +272,91 @@
           url: s.url, icon: s.kind === "tool" ? "wrench" : "spark", used: used
         };
       });
+    },
+
+    /* Resources: published, valid entries only, straight from resources-core.js (drafts and broken entries never
+       reach it). Indexes the metadata, the text of every content block, attachment names and, when the generator
+       has extracted it, the text inside local PDFs (content/resource-text.js, loaded the first time search opens). */
+    function () {
+      var RS = window.SiteResources;
+      if (!RS) { return []; }
+      var pdfText = window.SITE_RESOURCE_TEXT || {};
+      function plain(t) { return String(t === null || t === undefined ? "" : t).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*|\*|`/g, "").trim(); }
+      function each(v, out) { (Array.isArray(v) ? v : [v]).forEach(function (t) { t = plain(t); if (t) { out.push(t); } }); }
+      function listItems(items, out) {
+        (items || []).forEach(function (it) { each(typeof it === "string" ? it : it && it.text, out); if (it && it.items) { listItems(it.items, out); } });
+      }
+      function img(im, out) { if (im) { each([im.alt, im.caption, im.credit, im.description], out); } }
+      function blockText(b, out) {
+        if (!b || typeof b !== "object") { return; }
+        switch (b.type) {
+          case "paragraph": case "heading": each(b.text, out); break;
+          case "list": case "bullets": case "numbered": listItems(b.items, out); break;
+          case "quote": each([b.text, b.cite || b.attribution], out); break;
+          case "callout": each([b.title, b.text], out); break;
+          case "image": img(b, out); break;
+          case "gallery": each([b.title, b.caption], out); (b.images || []).forEach(function (im) { img(im, out); }); break;
+          case "split": each([b.title, b.text], out); img(b.image, out); break;
+          case "video": each([b.title, b.caption, b.description], out); break;
+          case "pdf": each([b.title, b.caption], out); break;
+          case "files": each(b.title, out); break;
+          case "table":
+            each(b.caption, out); each(b.headers || [], out);
+            (b.rows || []).forEach(function (row) { if (Array.isArray(row)) { var cells = row.map(plain).filter(Boolean); if (cells.length) { out.push(cells.join(" · ")); } } });
+            break;
+          case "link": {
+            var p = b.project && RS.project(b.project), o = b.resource && RS.bySlug(b.resource);
+            each([b.title || (p && p.title) || (o && o.title), b.description], out); break;
+          }
+        }
+      }
+      return RS.published().map(function (r) {
+        var content = [];
+        r.blocks.forEach(function (b) { blockText(b, content); });
+        var attMeta = [], attDesc = [];
+        r.attachments.forEach(function (a) {
+          each([a.title, a.fileName], attMeta);
+          each(a.description, attDesc);
+          var t = pdfText[r.id] && pdfText[r.id][a.id];
+          if (t) { content.push(t); }
+        });
+        content = content.concat(attDesc).filter(function (t, i, a) { return a.indexOf(t) === i; });  // one copy of each text
+        var date = RS.formatDate(r.publishedAt);
+        return {
+          id: "resource-" + r.id, type: "resource", title: r.title,
+          subtitle: r.categoryLabel + (date ? " · " + date : ""),
+          badge: r.categoryLabel,
+          description: [r.summary, r.subtitle].filter(Boolean),
+          keywords: [r.categoryLabel].concat(r.tags, r.keywords, r.relatedProjects.map(function (p) { return p.title; })),
+          meta: ["Resource", r.series, date, r.updatedAt ? RS.formatDate(r.updatedAt) : ""].concat(attMeta).filter(Boolean),
+          content: content,
+          url: r.url, image: r.coverImage || "", icon: "doc",
+          tags: r.tags.slice(0, 3),
+          attach: r.attachments.length ? (r.attachments.length === 1 ? (r.attachments[0].type || "file").toUpperCase() : r.attachments.length + " files") : ""
+        };
+      });
     }
   ];
 
   var INDEX = null;
+
+  /* Text extracted from resource PDFs by make_resource_pages.js. Only fetched the first time search is used
+     (and only when a published resource has a PDF), then the index is rebuilt once with it. */
+  var textState = "";
+  function loadResourceText(done) {
+    var RS = window.SiteResources;
+    if (textState || window.SITE_RESOURCE_TEXT || !RS) { return; }
+    var hasPdf = RS.published().some(function (r) { return r.attachments.some(function (a) { return a.type === "pdf"; }); });
+    if (!hasPdf) { textState = "none"; return; }
+    textState = "loading";
+    var sc = document.createElement("script");
+    sc.src = ROOT + "content/resource-text.js" + (VERSION ? "?v=" + VERSION : "");
+    sc.async = true;
+    sc.onload = function () { textState = "ready"; INDEX = null; if (done) { done(); } };
+    sc.onerror = function () { textState = "failed"; };   // PDF metadata stays searchable
+    document.head.appendChild(sc);
+  }
+
   function prepField(list) {
     list = (Array.isArray(list) ? list : [list]).filter(Boolean);
     var text = list.join(" • ");
@@ -390,6 +474,10 @@
       if (sc > bestScore) { bestScore = sc; best = c; }
     });
     var text = best && bestScore > 0 ? best.text : (e.description || e.note || "");
+    // a resource found by its title: its own summary reads better than a sentence from deep inside the content
+    if (e.type === "resource" && e.f.description.list.length && matchSpans(e.title, words).length && !(best && best.w === 3 && bestScore >= 10)) {
+      text = e.f.description.list[0]; bestScore = 10;
+    }
     // the match is only in the tags/tools: lead with those, then the normal description
     if (bestScore < 10) {
       var tagHits = e.f.keywords.list.filter(function (k, i, a) { return a.indexOf(k) === i && matchSpans(k, words).length && norm(k).trim() !== norm(e.title).trim(); });
@@ -559,7 +647,7 @@
         el("span", { class: "gs-item-main" }, [
           el("span", { class: "gs-item-top" }, [
             appendHighlighted(el("span", { class: "gs-item-title" }), e.title, r.words),
-            el("span", { class: "gs-type", text: TYPES[e.type].label })
+            el("span", { class: "gs-type", text: e.badge || TYPES[e.type].label })
           ]),
           appendHighlighted(el("span", { class: "gs-item-desc" }), excerpt(e, r.words, 110), r.words)
         ]),
@@ -607,6 +695,7 @@
     input.focus();
     input.select();
     render();
+    loadResourceText(function () { if (overlay.open) { render(); } });
   }
   function closeSearch(instant) {
     if (!overlay || !overlay.open) { return; }
@@ -640,7 +729,7 @@
   function initPage(root) {
     var params = new URLSearchParams(location.search);
     var state = { q: params.get("q") || "", type: params.get("type") || "all" };
-    if (!/^(all|projects|experience|skills|about)$/.test(state.type)) { state.type = "all"; }
+    if (!/^(all|projects|experience|skills|about|resources)$/.test(state.type)) { state.type = "all"; }
 
     var pageInput = document.getElementById("sp-input");
     var form = document.getElementById("sp-form");
@@ -671,6 +760,12 @@
         appendHighlighted(el("h3", { class: "sp-card-title" }), e.title, words),
         appendHighlighted(el("p", { class: "sp-card-text" }), excerpt(e, words, 190), words)
       ]);
+      if (e.type === "resource" && (e.tags.length || e.attach)) {   // tags + attachment, from the resource's own metadata
+        var row = el("ul", { class: "sp-card-tags", "aria-label": "Tags" });
+        e.tags.forEach(function (t) { row.appendChild(el("li", { text: t })); });
+        if (e.attach) { row.appendChild(el("li", { class: "sp-card-attach", text: e.attach })); }
+        body.appendChild(row);
+      }
       if (e.used && e.used.length && e.description) {
         body.appendChild(el("p", { class: "sp-card-used" }, [el("span", { text: "Used in: " }), document.createTextNode(e.used.slice(0, 5).join(", "))]));
       }
@@ -757,6 +852,7 @@
       draw();
     });
     draw();
+    loadResourceText(draw);
     if (!state.q) { pageInput.focus(); }
   }
 

@@ -218,6 +218,9 @@ html.gs-lock { overflow: hidden; }
 .sp-card-text { color: var(--text-soft); font-size: 0.92rem; line-height: 1.55; margin: 0; }
 .sp-card-used { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.82rem; }
 .sp-card-used span { color: var(--text-soft); font-weight: 600; }
+.sp-card-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0 0; padding: 0; }
+.sp-card-tags li { font-size: 0.72rem; color: var(--muted); padding: 0.12rem 0.5rem; border-radius: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft, rgba(255, 255, 255, 0.08)); }
+.sp-card-tags .sp-card-attach { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 .sp-state { max-width: 36rem; padding: 2rem 0; }
 .sp-state-t { font-family: var(--font-head); font-size: 1.25rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
 .sp-state p:not(.sp-state-t):not(.gs-label) { color: var(--muted); margin-bottom: 1.4rem; }
