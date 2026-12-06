@@ -76,7 +76,10 @@
     if (state.cat !== "all") { p.push("category=" + encodeURIComponent(state.cat)); }
     if (state.q.trim()) { p.push("q=" + encodeURIComponent(state.q.trim())); }
     try { history.replaceState(null, "", location.pathname + (p.length ? "?" + p.join("&") : "")); } catch (e) { /* ignore */ }
+    remember();
   }
+  // a resource page's "Back to Resources" returns to this exact view
+  function remember() { try { sessionStorage.setItem("rs-archive-query", location.search); } catch (e) { /* storage off */ } }
 
   /* ---------- Building blocks ---------- */
   function cover(r, big) {
@@ -241,5 +244,6 @@
     if (next) { var a = next.querySelector("a"); if (a) { a.focus({ preventScroll: true }); } }
   });
 
+  remember();
   render();
 })();

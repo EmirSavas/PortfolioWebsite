@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Emir Savaş</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0e1f">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=93">
+  <link rel="stylesheet" href="/resources.css?v=93">
+</head>
+<body class="resources-page">
+  <main class="rs-main">
+    <div class="rs-bg" aria-hidden="true"><span class="rs-glow rs-glow-a"></span><span class="rs-glow rs-glow-b"></span><span class="rs-grid"></span></div>
+    <div class="wrap rp-wrap">
+      <a class="brand" href="/" style="margin-bottom:2.5rem;display:inline-flex">
+        <img class="brand-mark" src="/assets/brand/es-logo-nav.png" alt="" width="46" height="24" aria-hidden="true">
+        <span>Emir Savaş</span>
+      </a>
+      <section class="rs-empty rp-404">
+        <h1 class="rs-empty-title" id="nf-title">Page not found</h1>
+        <p class="rs-empty-text" id="nf-text">The page you're looking for doesn't exist or has moved.</p>
+        <div class="rs-empty-actions">
+          <a class="btn btn-primary" id="nf-main" href="/">Back to the portfolio</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    // under /resources/: an unknown or unpublished resource
+    if (/^\/resources\//.test(location.pathname)) {
+      document.title = "Resource not found | Emir Savaş";
+      document.getElementById("nf-title").textContent = "Resource not found";
+      document.getElementById("nf-text").textContent = "This resource doesn't exist or isn't available yet. Browse the published ones instead.";
+      var a = document.getElementById("nf-main");
+      a.href = "/resources/"; a.textContent = "Browse resources";
+      var home = document.createElement("a");
+      home.className = "btn"; home.href = "/"; home.textContent = "Back to the portfolio";
+      a.parentNode.appendChild(home);
+    }
+  </script>
+</body>
+</html>

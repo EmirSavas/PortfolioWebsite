@@ -16,11 +16,14 @@
   var catById = {};
   categories.forEach(function (c) { catById[c.id] = c; });
 
-  function projectTitle(id) {
+  function projectById(id) {
     var items = (window.SITE && window.SITE.en && window.SITE.en.projects.items) || [];
-    for (var i = 0; i < items.length; i++) { if (items[i].id === id) { return items[i].title; } }
-    return "";
+    for (var i = 0; i < items.length; i++) { if (items[i].id === id) { return items[i]; } }
+    return null;
   }
+  function projectTitle(id) { var p = projectById(id); return p ? p.title : ""; }
+  function fileType(file, type) { return String(type || String(file).split("?")[0].split("#")[0].split(".").pop() || "").toLowerCase(); }
+  function fileName(file) { try { return decodeURIComponent(String(file).split("?")[0].split("/").pop()); } catch (e) { return String(file).split("/").pop(); } }
   function asset(src) { return !src ? "" : /^(https?:|data:|\/)/.test(src) ? src : ROOT + src; }
 
   // Check every entry once; broken or draft entries are left out of everything public
@@ -55,11 +58,30 @@
       coverImage: asset(r.coverImage),
       featured: r.featured === true,
       status: r.status === "published" ? "published" : "draft",
-      relatedProjects: related.map(function (pid) { return { id: pid, title: projectTitle(pid), url: ROOT + "projects/" + pid + "/" }; }),
-      attachments: (r.attachments || []).filter(function (a) { return a && a.file; }).map(function (a) {
-        var ext = (a.type || String(a.file).split("?")[0].split(".").pop() || "").toLowerCase();
-        return { label: a.label || "", file: asset(a.file), type: ext };
+      relatedProjects: related.map(function (pid) {
+        var p = projectById(pid);
+        return { id: pid, title: p.title, url: ROOT + "projects/" + pid + "/", image: asset(p.banner || p.bg || ""), logo: asset(p.logo || ""), description: p.short || "" };
       }),
+      // Attachments: files that belong to the resource. Blocks point at them by id (a PDF preview, download cards);
+      // whatever no block shows is listed once at the bottom of the page. Old { label, file, type } entries still work.
+      attachments: (r.attachments || []).filter(function (a) { return a && a.file; }).map(function (a, n) {
+        var type = fileType(a.file, a.type);
+        return {
+          id: String(a.id || "file-" + (n + 1)),
+          title: a.title || a.label || fileName(a.file),
+          label: a.title || a.label || "",
+          file: asset(a.file),
+          fileName: fileName(a.file),
+          type: type,
+          description: a.description || "",
+          size: a.size || "",
+          downloadable: a.downloadable !== false,
+          previewable: a.previewable === true || (a.previewable !== false && type === "pdf")
+        };
+      }),
+      subtitle: r.subtitle || "",
+      layout: r.layout === "wide" ? "wide" : "article",
+      blocks: Array.isArray(r.blocks) ? r.blocks.slice() : [],
       series: r.series || "",
       url: ROOT + "resources/" + id + "/"
     });
@@ -84,7 +106,16 @@
     category: function (id) { return catById[id] || null; },
     published: function () { return published.slice(); },      // newest first, drafts never included
     featured: function () { return featured; },
+    project: projectById,
+    asset: asset,
     bySlug: function (slug) { return published.filter(function (r) { return r.slug === slug; })[0] || null; },
+    // the published resources right before and after this one (newest first order)
+    neighbours: function (slug) {
+      for (var i = 0; i < published.length; i++) {
+        if (published[i].slug === slug) { return { newer: published[i - 1] || null, older: published[i + 1] || null }; }
+      }
+      return { newer: null, older: null };
+    },
     forProject: function (projectId) { return published.filter(function (r) { return r.relatedProjects.some(function (p) { return p.id === projectId; }); }); },
     formatDate: formatDate
   };
