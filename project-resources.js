@@ -3,6 +3,7 @@
   Published resources whose relatedProjectIds contain this project's id, read through resources-core.js
   (SiteResources.forProject: only published, valid entries, newest first). No match = no section.
   Cards reuse the Resources archive card styles (resources.css).
+  More than 3 resources: the row becomes a carousel with arrows and dots (same look as Game Screenshots).
 */
 (function () {
   "use strict";
@@ -38,6 +39,8 @@
     file: S('<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4"/>'),
     video: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>'),
     clip: S('<path d="m20 11-8.200 8.200a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.300 8.300a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/>'),
+    chevL: S('<path d="m15 5-7 7 7 7"/>'),
+    chevR: S('<path d="m9 5 7 7-7 7"/>'),
     arrow: S('<path d="M5 12h14M13 6l6 6-6 6"/>'),
     calendar: S('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>'),
     star: S('<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.900 6.800 19.600l1-5.800L3.500 9.700l5.900-.8Z"/>')
@@ -91,7 +94,7 @@
         ])
       ])
     ]);
-    var li = el("li", { class: "prr-item reveal" }, [card]);
+    var li = el("li", { class: "prr-item" + (list.length > 3 ? "" : " reveal") }, [card]); // carousel: the whole row appears together
     li.style.setProperty("--d", Math.min(i, 5) * 90 + "ms");
     grid.appendChild(li);
   });
@@ -101,10 +104,46 @@
     el("h2", { class: "slash", id: "prr-h", text: "Explore Related Work" }),
     el("p", { class: "prr-sub", text: "Documents, analyses and research connected to this project." })
   ]);
-  var section = el("section", { class: "wrap prr", id: "related-resources", "aria-labelledby": "prr-h" }, [head, grid]);
+  var carousel = list.length > 3;
+  var section = el("section", { class: "wrap prr" + (carousel ? " is-carousel" : ""), id: "related-resources", "aria-labelledby": "prr-h" }, [head, carousel ? null : grid]);
+  if (carousel) { buildCarousel(); }
   body.appendChild(section); // after "What I did", the last section of the project page
 
-  var items = [head].concat(Array.prototype.slice.call(grid.children));
+  /* Arrows, dots and swipe; 3 cards per view on wide screens, 2 on tablets, 1 on phones */
+  function buildCarousel() {
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var prev = el("button", { type: "button", class: "pgal-nav", "aria-label": T.ui.prev }, [svg("chevL")]);
+    var next = el("button", { type: "button", class: "pgal-nav", "aria-label": T.ui.next }, [svg("chevR")]);
+    var dots = el("div", { class: "pgal-dots", "aria-hidden": "true" });
+    section.appendChild(el("div", { class: "pgal-stage reveal" }, [prev, grid, next]));
+    section.appendChild(dots);
+    function max() { return grid.scrollWidth - grid.clientWidth; }
+    function step() { return grid.firstChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(grid).columnGap) || 0) || 1; }
+    function update() {
+      var m = max(), count = m > 4 ? Math.round(m / step()) + 1 : 0;
+      var idx = grid.scrollLeft >= m - 2 ? count - 1 : Math.round(grid.scrollLeft / step());
+      prev.disabled = grid.scrollLeft <= 2;
+      next.disabled = grid.scrollLeft >= m - 2;
+      while (dots.children.length < count) { dots.appendChild(el("i")); }
+      while (dots.children.length > count) { dots.removeChild(dots.lastChild); }
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === idx); });
+    }
+    var target = null, timer = 0; // quick clicks add up instead of restarting from the current position
+    function go(dir) {
+      var last = Math.round(max() / step());
+      target = Math.max(0, Math.min(last, (target !== null ? target : Math.round(grid.scrollLeft / step())) + dir));
+      clearTimeout(timer);
+      timer = setTimeout(function () { target = null; }, 700);
+      grid.scrollTo({ left: target >= last ? max() : target * step(), behavior: still.matches ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+    grid.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    setTimeout(update, 60); setTimeout(update, 700);
+  }
+
+  var items = carousel ? [head, grid.parentNode] : [head].concat(Array.prototype.slice.call(grid.children));
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!("IntersectionObserver" in window) || reduce) { items.forEach(function (n) { n.classList.add("in"); }); return; }
   var io = new IntersectionObserver(function (entries) {

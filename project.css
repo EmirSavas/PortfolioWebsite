@@ -612,3 +612,12 @@ body.has-world[data-world="royal-words"] .topbar { --bg: #24091a; }
 .prr-feat { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #c7bdff; }
 .prr-feat svg { width: 0.85rem; height: 0.85rem; }
 .prr-grid { --accent: #33dbf0; } /* resource cards keep the Resources cyan even on projects with their own accent colour */
+/* more than 3 resources: carousel (arrows and dots reuse the Game Screenshots styles) */
+.prr.is-carousel { --gap: clamp(1rem, 2vw, 1.4rem); }
+.prr.is-carousel .prr-grid { flex: 1; min-width: 0; display: flex; gap: var(--gap); padding: 0.6rem 0.3rem 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0.3rem; scrollbar-width: none; }
+.prr.is-carousel .prr-grid::-webkit-scrollbar { display: none; }
+.prr.is-carousel .prr-item { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
+.prr.is-carousel .pgal-nav { display: grid; }
+.prr.is-carousel .pgal-dots { display: flex; }
+@media (max-width: 63.99rem) { .prr.is-carousel .prr-item { flex-basis: calc((100% - var(--gap)) / 2); } }
+@media (max-width: 39.99rem) { .prr.is-carousel .prr-item { flex-basis: 86%; scroll-snap-align: center; } }
