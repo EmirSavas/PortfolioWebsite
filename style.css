@@ -305,6 +305,8 @@ p { margin: 0 0 1rem; }
 @keyframes grow { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.62); } }
 
 /* ---------- About ---------- */
+/* .ab-bg is 100vw wide, which includes the scrollbar: clip the extra half scrollbar so the page cannot move sideways */
+main:has(> .about-section) { overflow-x: clip; }
 .about-section { position: relative; isolation: isolate; }
 .ab-bg { position: absolute; z-index: -1; inset: -3rem calc(50% - 50vw) -2rem; pointer-events: none; overflow: hidden;
   -webkit-mask-image: linear-gradient(transparent, #000 12rem, #000 calc(100% - 18rem), transparent); mask-image: linear-gradient(transparent, #000 12rem, #000 calc(100% - 18rem), transparent);
