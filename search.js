@@ -545,7 +545,7 @@
   function buildOverlay() {
     if (overlay) { return; }
     input = el("input", {
-      type: "search", id: "gs-input", class: "gs-input", placeholder: "Search projects, skills, experience...",
+      type: "search", id: "gs-input", class: "gs-input", placeholder: "Search for a keyword...",
       autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "search",
       role: "combobox", "aria-expanded": "false", "aria-controls": "gs-list", "aria-autocomplete": "list", "aria-label": "Search the portfolio"
     });
@@ -719,7 +719,7 @@
       title: "Search (" + (isMac ? "⌘" : "Ctrl+") + "K)", "aria-haspopup": "dialog"
     }, [
       svg("search"),
-      el("span", { class: "gs-btn-text gs-btn-long", text: "Search projects, skills, experience..." }),
+      el("span", { class: "gs-btn-text gs-btn-long", text: "Search for a keyword..." }),
       el("span", { class: "gs-btn-text gs-btn-short", text: "Search..." }),
       el("kbd", { "aria-hidden": "true", text: isMac ? "⌘ K" : "Ctrl K" })
     ]);
