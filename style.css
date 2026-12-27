@@ -1037,7 +1037,7 @@ dialog::backdrop { background: rgba(5, 8, 20, 0.78); backdrop-filter: blur(3px);
   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease); }
 .lr-card:hover, .lr-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.9), 0 0 36px -24px color-mix(in srgb, var(--accent) 60%, transparent); }
 .lr-cover { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: #0d1431; }
-.lr-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.lr-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; transition: transform 0.6s var(--ease); }
 .lr-fallback { --c1: rgba(51, 219, 240, 0.2); --c2: rgba(109, 77, 255, 0.26); display: grid; place-items: center;
   background: radial-gradient(120% 90% at 85% 0%, var(--c2), transparent 60%), radial-gradient(90% 80% at 0% 100%, var(--c1), transparent 60%), linear-gradient(160deg, #121a3d, #0b1129); }
 .lr-fallback[data-cat="design-documents"] { --c1: rgba(109, 77, 255, 0.24); --c2: rgba(51, 219, 240, 0.18); }
@@ -1111,4 +1111,4 @@ dialog::backdrop { background: rgba(5, 8, 20, 0.78); backdrop-filter: blur(3px);
   .lr-title { font-size: 1.1rem; }
 }
 @media (min-width: 46rem) { .lr-grid[data-count="2"] > :not(.is-featured) .lr-cover { aspect-ratio: 2 / 1; } }
-@media (max-width: 45.99rem) { .lr-item:not(.is-featured) .lr-cover { aspect-ratio: 21 / 9; } }
+@media (max-width: 45.99rem) { .lr-item:not(.is-featured) .lr-cover { aspect-ratio: 16 / 9; } }

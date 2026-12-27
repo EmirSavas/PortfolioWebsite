@@ -70,7 +70,7 @@ window.SITE_RESOURCES = {
       updatedAt: "",
       tags: ["Game Concept", "Prototyping", "Hybrid-casual", "AI Tools"],
       keywords: ["Game Idea", "Puzzle", "Shooter", "Color matching", "Stickman", "Claude", "Playable prototype"],
-      coverImage: "assets/resources/blast-defence-concept/cover.webp",
+      coverImage: "assets/resources/blast-defence-concept/cover-2.webp",
       status: "published",
       layout: "article",
       relatedProjectIds: ["blast-defence"],
