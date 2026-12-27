@@ -4,14 +4,38 @@
 .resources-page { background: var(--bg); }
 .rs-main { position: relative; isolation: isolate; overflow-x: clip; margin-top: calc(-1 * var(--bar)); padding: calc(var(--bar) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(4rem, 8vw, 6rem); min-height: 100vh; }
 .rs-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.rs-glow { position: absolute; border-radius: 50%; filter: blur(80px); }
-.rs-glow-a { width: 42rem; height: 26rem; right: -10rem; top: -12rem; background: rgba(109, 77, 255, 0.2); }
-.rs-glow-b { width: 34rem; height: 22rem; left: -14rem; top: 6rem; background: rgba(51, 219, 240, 0.08); }
-.rs-grid { /* faint editorial grid that fades out downwards */
-  position: absolute; inset: 0 0 auto; height: 34rem;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+/* Same look as the home page hero: violet + blue light, glowing arc, dots and a few particles.
+   The light layer is fixed to the screen, so long articles stay lit while you scroll. */
+.rs-bg::before { content: ""; position: fixed; inset: 0;
+  background:
+    radial-gradient(52% 64% at 88% 30%, rgba(124, 77, 255, 0.42), transparent 72%),
+    radial-gradient(40% 50% at 100% 0%, rgba(168, 85, 247, 0.26), transparent 70%),
+    radial-gradient(42% 52% at 46% 100%, rgba(36, 104, 255, 0.24), transparent 72%),
+    radial-gradient(36% 48% at 0% 78%, rgba(109, 77, 255, 0.32), transparent 70%),
+    radial-gradient(30% 36% at 0% 8%, rgba(51, 219, 240, 0.1), transparent 70%),
+    linear-gradient(165deg, #080d24 0%, #0b1236 50%, #150f4a 100%); }
+.rs-bg .arc-a { top: -4rem; }
+.rs-bg .rs-arc-l { width: 60rem; left: -40rem; top: 78rem; opacity: 0.45; }
+.rs-bg .rs-arc-l.glow { opacity: 0.12; }
+.rs-bg .rs-arc-r { width: 66rem; right: -44rem; bottom: -14rem; opacity: 0.5; }
+.rs-bg .rs-arc-r.glow { opacity: 0.14; }
+.rs-bg .dots { inset: 0 0 auto; height: 60rem; }
+.rs-main:not(#rp-main) .rs-arc-l, .rs-main:not(#rp-main) .rs-arc-r { display: none; } /* short pages: one arc is enough */
+.rs-stars { position: absolute; inset: 0 0 auto; height: 64rem; }
+.rs-stars i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.45; }
+.rs-stars i:nth-child(1) { left: 7%; top: 24%; }
+.rs-stars i:nth-child(2) { left: 48%; top: 12%; width: 3px; height: 3px; }
+.rs-stars i:nth-child(3) { left: 66%; top: 31%; width: 7px; height: 7px; background: #8f7bff; }
+.rs-stars i:nth-child(4) { left: 82%; top: 17%; }
+.rs-stars i:nth-child(5) { left: 94%; top: 44%; width: 3px; height: 3px; }
+.rs-stars i:nth-child(6) { left: 4%; top: 66%; width: 6px; height: 6px; background: #8f7bff; }
+.rs-stars i:nth-child(7) { left: 90%; top: 80%; }
+@media (prefers-reduced-motion: no-preference) {
+  .rs-stars i { animation: rs-star 7s ease-in-out infinite alternate; }
+  .rs-stars i:nth-child(even) { animation-duration: 9s; animation-delay: -4s; }
 }
+@keyframes rs-star { from { opacity: 0.15; translate: 0 0; } to { opacity: 0.6; translate: 0 -14px; } }
+@media (max-width: 40rem) { .rs-bg .rs-arc-l { width: 34rem; left: -26rem; } .rs-bg .rs-arc-r { width: 36rem; right: -25rem; } }
 .rs-wrap { max-width: 64rem; }
 
 /* ---------- Header ---------- */
