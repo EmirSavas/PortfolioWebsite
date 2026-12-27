@@ -56,7 +56,8 @@ window.SITE_RESOURCES = {
     { id: "analysis", label: "Analysis", icon: "chart" },
     { id: "design-documents", label: "Design Documents", icon: "doc" },
     { id: "prototypes", label: "Prototypes & Experiments", icon: "flask" },
-    { id: "research", label: "Research", icon: "compass" }
+    { id: "research", label: "Research", icon: "compass" },
+    { id: "creatives", label: "Store & Creatives", icon: "video" }
   ],
 
   items: [
@@ -152,6 +153,45 @@ window.SITE_RESOURCES = {
 
         { type: "heading", text: "04 — Outcome", level: 2 },
         { type: "paragraph", text: "The GDD gave the team one shared picture of Blast Defence and became the starting point for the project's kickoff." }
+      ],
+      series: ""
+    },
+    {
+      id: "blast-defence-store-video",
+      title: "Blast Defence — Store Gameplay Video",
+      subtitle: "Product Analysis & Creative Direction",
+      category: "creatives",
+      summary: "The store page was not showing the game well enough, so I planned and edited a 30-second gameplay video for it.",
+      publishedAt: "2026-07",
+      updatedAt: "",
+      tags: ["Store Page", "Product Analysis", "Video Editing"],
+      keywords: ["App Store", "Google Play", "Gameplay Video", "ASO", "Tank Enemies", "Hidden Shooters", "Linked Shooters", "Frozen Shooters"],
+      coverImage: "assets/resources/blast-defence-store-video/cover.webp",
+      status: "published",
+      layout: "article",
+      relatedProjectIds: ["blast-defence"],
+      attachments: [],
+      blocks: [
+        { type: "paragraph", text: "By this point, Blast Defence was no longer a document or a prototype. It was not the final version yet, but it was a much more developed game, and its store page was not showing that." },
+
+        { type: "heading", text: "01 — Why a Video?", level: 2 },
+        { type: "paragraph", text: "While analyzing the store data, I saw that the page was not turning enough of its visitors into players. Blast Defence is easier to understand when you see it moving: you pick a shooter, it fires at its own color, and the next choice is already waiting. I decided the page needed a gameplay video and had one added." },
+
+        { type: "heading", text: "02 — The Video", level: 2 },
+        { type: "paragraph", text: "The video is entirely my work, from the idea and the structure to the final edit. It shows three different levels in 30 seconds." },
+        { type: "video", src: "assets/resources/blast-defence-store-video/store-video.mp4", poster: "assets/resources/blast-defence-store-video/store-video-poster.webp", aspect: "6:13", caption: "Blast Defence store gameplay video, 30 seconds.", autoplay: false },
+        { type: "list", items: [
+          "**Level 29:** Opens directly with gameplay, so the color matching is clear from the first seconds.",
+          "**Level 30, Super Hard:** Raises the tension with a harder board and Tank Enemies.",
+          "**Level 25, Hard:** Clears the enemies one color after another, then closes with the logo, the game icon, and a Play button."
+        ] },
+
+        { type: "heading", text: "03 — From Document to Game", level: 2 },
+        { type: "paragraph", text: "The Tank Enemies, Hidden Shooters, and Linked Shooters described in the Game Design Document can all be seen in the video, now working in the real game." },
+        { type: "link", resource: "blast-defence-gdd" },
+
+        { type: "heading", text: "04 — Outcome", level: 2 },
+        { type: "paragraph", text: "The video had a positive effect on the store page. I followed the results in the data, but the numbers are confidential, so I cannot share them here." }
       ],
       series: ""
     }

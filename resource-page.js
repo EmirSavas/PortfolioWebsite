@@ -36,6 +36,7 @@
   var ICONS = {
     chart: S('<path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/><path d="m6 9 5-4 4 3 4-4"/>'),
     doc: S('<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'),
+    video: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>'),
     flask: S('<path d="M9 3h6M10 3v6L5 18.500A1.700 1.700 0 0 0 6.500 21h11a1.700 1.700 0 0 0 1.500-2.500L14 9V3"/><path d="M7.500 15h9"/>'),
     compass: S('<circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5Z"/>'),
     file: S('<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4"/>'),
@@ -418,7 +419,7 @@
         "aria-label": b.title || b.caption ? plainText(b.title || b.caption) : "Video"
       }, sources);
       if (autoplay || b.muted === true) { v.muted = true; }
-      var frame = el("div", { class: "rp-media rp-video-frame" + (/^9[:\/]16$|^3[:\/]4$/.test(b.aspect || "") ? " is-portrait" : "") }, [v]);
+      var frame = el("div", { class: "rp-media rp-video-frame" + (parseFloat(ratio) < parseFloat(ratio.split("/")[1]) ? " is-portrait" : "") }, [v]);
       frame.style.aspectRatio = ratio;
       var lastSrc = sources[sources.length - 1];
       lastSrc.addEventListener("error", function () { frame.classList.add("is-missing"); v.replaceWith(missing("Video")); });
