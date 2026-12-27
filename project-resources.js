@@ -36,6 +36,7 @@
     flask: S('<path d="M9 3h6M10 3v6L5 18.500A1.700 1.700 0 0 0 6.500 21h11a1.700 1.700 0 0 0 1.500-2.500L14 9V3"/><path d="M7.500 15h9"/>'),
     compass: S('<circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5Z"/>'),
     file: S('<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4"/>'),
+    video: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>'),
     clip: S('<path d="m20 11-8.200 8.200a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.300 8.300a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/>'),
     arrow: S('<path d="M5 12h14M13 6l6 6-6 6"/>'),
     calendar: S('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>'),
@@ -57,6 +58,12 @@
     img.addEventListener("error", function () { box.replaceWith(fallback(r)); }, { once: true });
     return box;
   }
+  /* "Video" label: shown when the resource has a video on its page */
+  function videoInfo(r) {
+    var n = (r.blocks || []).filter(function (b) { return b && b.type === "video"; }).length;
+    return n ? el("span", { class: "rs-badge rs-attach", title: "Includes video" }, [svg("video"), n === 1 ? "Video" : n + " videos"]) : null;
+  }
+
   function attachInfo(r) {
     if (!r.attachments.length) { return null; }
     var types = r.attachments.map(function (a) { return a.type.toUpperCase(); }).filter(function (t, i, a) { return t && a.indexOf(t) === i; });
@@ -66,7 +73,7 @@
 
   var grid = el("ul", { class: "prr-grid", "data-count": list.length > 4 ? "many" : String(list.length) });
   list.forEach(function (r, i) {
-    var badges = [attachInfo(r)].filter(Boolean); // no project badge: the visitor is already on that project
+    var badges = [attachInfo(r), videoInfo(r)].filter(Boolean); // no project badge: the visitor is already on that project
     var card = el("a", { class: "rs-card", href: r.url }, [
       cover(r),
       el("div", { class: "rs-body" }, [
