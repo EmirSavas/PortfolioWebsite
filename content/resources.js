@@ -194,6 +194,53 @@ window.SITE_RESOURCES = {
         { type: "paragraph", text: "The video had a positive effect on the store page. I followed the results in the data, but the numbers are confidential, so I cannot share them here." }
       ],
       series: ""
+    },
+    {
+      id: "blast-defence-boss-fight",
+      title: "Blast Defence — Boss Fight",
+      subtitle: "Game Design & Feature Development",
+      category: "design-documents",
+      summary: "How I designed a boss level for Blast Defence, from the first concept boards to the version in the game, and an AI-made ad idea built around it.",
+      publishedAt: "2026-08",
+      updatedAt: "",
+      tags: ["Game Design", "Boss Fight", "AI Tools", "Ad Concept"],
+      keywords: ["Crystal Golem", "Boss Level", "Phases", "Feature Design", "Ad Creative", "Marketing", "Concept Art"],
+      coverImage: "assets/resources/blast-defence-boss-fight/cover.webp",
+      status: "published",
+      layout: "article",
+      relatedProjectIds: ["blast-defence"],
+      attachments: [],
+      blocks: [
+        { type: "paragraph", text: "I introduced boss fights to Blast Defence as special levels that players meet from time to time. The goal was to break the usual rhythm with one big enemy, while keeping the rule players already know: match the color." },
+
+        { type: "heading", text: "01 — The Design", level: 2 },
+        { type: "paragraph", text: "The boss is a stone golem with a glowing core in its chest. I planned the fight around a few simple rules:" },
+        { type: "list", items: [
+          "**One active core:** Only shooters of the same color can damage it.",
+          "**Phases:** Each core is one segment of the boss's health bar. When a core breaks, the boss jumps back and returns with a new color.",
+          "**Attacks:** The boss sends colored enemies and crystals toward the dock, so the player has to defend and attack at the same time.",
+          "**Pressure:** The boss moves closer with each phase. If it reaches the dock, the level is lost."
+        ] },
+        { type: "heading", text: "From First Idea to Final Direction", level: 3 },
+        { type: "paragraph", text: "I used AI tools to turn these rules into concept boards. The first board explains the full flow of the fight, with a detailed, moss-covered golem." },
+        { type: "image", src: "assets/resources/blast-defence-boss-fight/concept-1.webp", alt: "First Boss Fight concept board: main concept, six-step phase flow, boss attacks, approach mechanic and visual references", caption: "First concept board. Select it to read the details.", credit: "", width: "normal" },
+        { type: "paragraph", text: "The second board simplifies the idea. The golem became bolder and easier to read on a small screen, closer to the game's own visual style, and its core turned into a crystal." },
+        { type: "image", src: "assets/resources/blast-defence-boss-fight/concept-2.webp", alt: "Second Boss Fight concept board: Crystal Golem, phases, attacks, core damage, health bar and boss distance", caption: "Second concept board: the Crystal Golem.", credit: "", width: "normal" },
+
+        { type: "heading", text: "02 — In the Game", level: 2 },
+        { type: "split", side: "right", image: { src: "assets/resources/blast-defence-boss-fight/in-game.webp", alt: "Boss Fight level in Blast Defence: stone golem with a purple core, colored enemies, a green crystal and shooters in the dock" }, title: "", text: [
+          "The feature was then developed and added to the game. The main ideas of the design are easy to recognize: the golem, its colored core, the segmented health bar, and the crystals falling between the enemies.",
+          "Numbers on the core and the crystals show how many hits are left, just like on the Tank Enemies. The boss level also works together with the game's other obstacles, such as caged and locked shooters."
+        ] },
+
+        { type: "heading", text: "03 — An Ad Idea Made with AI", level: 2 },
+        { type: "paragraph", text: "A giant boss is also a strong moment for an ad. To show how the feature could be used in marketing, I made a 10-second reference video with AI. It starts with a small wave, the crowd grows, and then the boss walks in." },
+        { type: "video", src: "assets/resources/blast-defence-boss-fight/ad-reference.mp4", poster: "assets/resources/blast-defence-boss-fight/ad-reference-poster.webp", aspect: "9:16", caption: "AI-generated ad reference. It is not real gameplay.", autoplay: false },
+
+        { type: "heading", text: "04 — Outcome", level: 2 },
+        { type: "paragraph", text: "The Boss Fight went from an idea to a playable part of Blast Defence. The concept boards made the rules clear before development, and the video gave a quick picture of how the feature could be advertised." }
+      ],
+      series: ""
     }
   ]
 };
