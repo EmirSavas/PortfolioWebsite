@@ -1,22 +1,20 @@
 /*
-  HOME – LATEST RESOURCES
+  HOME – FEATURED RESOURCES
   The three newest published resources, read through resources-core.js (same rules as the archive:
   only published, valid entries, newest first). Nothing published = the section stays hidden.
-  "featured" only changes how a card looks; it never changes which three are shown.
+  The most recent one (by the date written on it) comes first and gets the large card.
 */
 (function () {
   "use strict";
   var R = window.SiteResources;
-  var section = document.getElementById("latest-resources");
+  var section = document.getElementById("resources");
   var grid = document.getElementById("lr-grid");
   if (!R || !section || !grid) { return; }
 
   var list = R.published().slice(0, 3);
   if (!list.length) { return; } // section keeps its hidden attribute
 
-  var feat = null;
-  for (var k = 0; k < list.length; k++) { if (list[k].featured) { feat = list[k]; break; } } // newest featured among the shown ones
-  if (feat && list.length > 1) { list = [feat].concat(list.filter(function (r) { return r !== feat; })); } // featured first (left / top)
+  var feat = list[0]; // newest first, so the large card is always the most recent one
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -77,7 +75,7 @@
       cover(r, isFeat),
       el("div", { class: "lr-body" }, [
         el("div", { class: "lr-meta" }, [
-          isFeat ? el("span", { class: "lr-feat" }, [svg("star"), "Featured"]) : null,
+          isFeat ? el("span", { class: "lr-feat" }, [svg("star"), "Latest"]) : null,
           el("span", { class: "lr-cat", text: r.categoryLabel }),
           el("time", { class: "lr-date", datetime: r.publishedAt, text: R.formatDate(r.publishedAt) })
         ]),

@@ -66,7 +66,7 @@
   (function () {
     var nav = $("nav"), toggle = $("nav-toggle"), bar = $("topbar");
     if (!nav || !toggle || !bar) { return; }
-    T.nav.forEach(function (n) { nav.appendChild(el("a", { href: n.href.charAt(0) === "#" ? ROOT + n.href : n.href, text: n.label })); });
+    T.nav.forEach(function (n) { nav.appendChild(el("a", { href: n.href.charAt(0) === "#" ? ROOT + n.href : n.href, "aria-current": n.href === "#resources" ? "true" : null, text: n.label })); });
     function setMenu(open) { nav.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open ? "true" : "false"); }
     toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); } });

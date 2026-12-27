@@ -23,6 +23,7 @@ window.SITE = {
     nav: [
       { label: "Home", href: "#top" },
       { label: "About", href: "#about" },
+      { label: "Resources", href: "#resources" }, // hidden automatically while no resource is published
       { label: "Projects", href: "#projects" },
       { label: "Experience", href: "#experience" },
       { label: "CV", href: "#cv" },

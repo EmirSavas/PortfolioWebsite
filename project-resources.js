@@ -71,7 +71,7 @@
       cover(r),
       el("div", { class: "rs-body" }, [
         el("div", { class: "rs-meta" }, [
-          r.featured ? el("span", { class: "prr-feat" }, [svg("star"), "Featured"]) : null,
+          r.featured ? el("span", { class: "prr-feat" }, [svg("star"), "Latest"]) : null,
           el("span", { class: "rs-cat", "data-cat": r.category, text: r.categoryLabel }),
           el("time", { class: "rs-date", datetime: r.publishedAt }, [svg("calendar"), R.formatDate(r.publishedAt)])
         ]),

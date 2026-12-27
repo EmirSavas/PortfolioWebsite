@@ -513,7 +513,7 @@
   var bar = $("topbar");
   var sectionMap = [
     { id: "top", nav: "#top" },
-    { id: "about", nav: "#about" }, { id: "projects", nav: "#projects" },
+    { id: "about", nav: "#about" }, { id: "resources", nav: "#resources" }, { id: "projects", nav: "#projects" },
     { id: "experience", nav: "#experience" }, { id: "cv", nav: "#cv" }, { id: "contact", nav: "#contact" }
   ];
   function setCurrent(href) {
@@ -525,7 +525,7 @@
     var line = window.innerHeight * 0.4, current = "#top";
     sectionMap.forEach(function (s) {
       var n = $(s.id);
-      if (n && n.getBoundingClientRect().top <= line) { current = s.nav; }
+      if (n && !n.hidden && n.getBoundingClientRect().top <= line) { current = s.nav; }
     });
     var doc = document.documentElement;
     if (window.scrollY > 8 && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { current = "#contact"; }

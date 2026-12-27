@@ -87,9 +87,17 @@
     });
   });
 
+  // newest first by the date written on the resource; same date = the one added later comes first
   var published = all.filter(function (r) { return r.status === "published"; })
-    .sort(function (a, b) { return b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title); });
-  var featured = published.filter(function (r) { return r.featured; })[0] || null;
+    .sort(function (a, b) { return b.publishedAt.localeCompare(a.publishedAt) || all.indexOf(b) - all.indexOf(a); });
+  published.forEach(function (r, i) { r.featured = i === 0; });   // the most recent one gets the large card and the "Latest" label
+  var featured = published[0] || null;
+
+  /* No published resource: no Resources item in the menu either */
+  if (!published.length) {
+    if (window.SITE && window.SITE.en.nav) { window.SITE.en.nav = window.SITE.en.nav.filter(function (n) { return n.href !== "#resources"; }); }
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a[href$="#resources"]'), function (a) { a.parentNode.removeChild(a); });
+  }
 
   function formatDate(iso) {
     if (!DATE_RE.test(iso || "")) { return ""; }

@@ -18,12 +18,11 @@
     subtitle: "",                              // optional, one line under the title
     category: "analysis",                      // one of the category ids below
     summary: "One or two sentences shown on the card and at the top of the page.",
-    publishedAt: "2026-12-06",                 // YYYY-MM-DD, or YYYY-MM to show only the month
+    publishedAt: "2026-12-06",                 // YYYY-MM-DD, or YYYY-MM to show only the month. Resources are sorted by this date, newest first
     updatedAt: "",                             // optional, YYYY-MM-DD
     tags: ["Level Design", "Match-3"],
     keywords: [],                              // optional extra words for search, not shown
     coverImage: "assets/resources/royal-match-deconstruction/cover.webp",   // optional (16:9 works best)
-    featured: false,                           // true = the large card at the top (only the newest featured one is used)
     status: "draft",                           // "draft" or "published"
     layout: "article",                         // "article" (reading width, contents sidebar when there are 3+ headings) or "wide"
     relatedProjectIds: [],                     // optional, project ids from content.js, e.g. ["blast-defence"]
@@ -72,7 +71,6 @@ window.SITE_RESOURCES = {
       tags: ["Game Concept", "Prototyping", "Hybrid-casual", "AI Tools"],
       keywords: ["Game Idea", "Puzzle", "Shooter", "Color matching", "Stickman", "Claude", "Playable prototype"],
       coverImage: "assets/resources/blast-defence-concept/cover.webp",
-      featured: true,
       status: "published",
       layout: "article",
       relatedProjectIds: ["blast-defence"],

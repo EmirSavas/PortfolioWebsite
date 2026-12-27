@@ -26,11 +26,15 @@
   box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.35), 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 @media (min-width: 48.01rem) {
-  .topbar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 22rem) minmax(max-content, 1fr); }
+  .topbar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 18rem) minmax(max-content, 1fr); }
   .topbar .brand { justify-self: start; }
   .topbar #nav { justify-self: end; }
 }
-@media (min-width: 48.01rem) and (max-width: 58rem) { .topbar #nav { gap: 0.2rem; } }
+@media (min-width: 48.01rem) and (max-width: 68rem) {
+  .topbar #nav { gap: 0.2rem; }
+  .topbar #brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* logo only: the menu needs the room */
+}
+@media (min-width: 68.01rem) and (max-width: 100rem) { .topbar #nav { gap: 1.05rem; } }
 @media (max-width: 68rem), (hover: none) { .gs-btn kbd { display: none; } }
 @media (max-width: 68rem) {
   .gs-btn-long { display: none; }

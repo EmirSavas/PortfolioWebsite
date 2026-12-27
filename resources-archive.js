@@ -39,7 +39,7 @@
 
   /* ---------- Top bar (same navigation as the rest of the site, Resources is not added to it) ---------- */
   var nav = $("nav");
-  T.nav.forEach(function (n) { nav.appendChild(el("a", { href: n.href.charAt(0) === "#" ? ROOT + n.href : n.href, text: n.label })); });
+  T.nav.forEach(function (n) { nav.appendChild(el("a", { href: n.href.charAt(0) === "#" ? ROOT + n.href : n.href, "aria-current": n.href === "#resources" ? "true" : null, text: n.label })); });
   var toggle = $("nav-toggle");
   function setMenu(open) { nav.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open ? "true" : "false"); }
   toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
@@ -137,10 +137,10 @@
     return li;
   }
   function featuredCard(r) {
-    return el("a", { class: "rs-featured", href: r.url, "aria-label": "Featured: " + r.title }, [
+    return el("a", { class: "rs-featured", href: r.url, "aria-label": "Latest: " + r.title }, [
       cover(r, true),
       el("div", { class: "rs-body" }, [
-        el("p", { class: "rs-feat-label" }, [svg("star"), "Featured"]),
+        el("p", { class: "rs-feat-label" }, [svg("star"), "Latest"]),
         metaRow(r),
         el("h2", { class: "rs-feat-title", text: r.title }),
         r.summary ? el("p", { class: "rs-summary", text: r.summary }) : null,
