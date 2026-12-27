@@ -595,7 +595,7 @@
     var dl = el("dl", { class: "rp-facts" });
     function fact(k, v) { if (v) { dl.appendChild(el("div", null, [el("dt", { text: k }), el("dd", null, [v])])); } }
     fact("Category", res.categoryLabel);
-    fact("Published", R.formatDate(res.publishedAt));
+    fact(res.publishedAt.length > 7 ? "Published" : "Date", R.formatDate(res.publishedAt));
     if (res.updatedAt && res.updatedAt !== res.publishedAt) { fact("Updated", R.formatDate(res.updatedAt)); }
     fact("Reading time", minutes + " min");
     if (res.attachments.length) { fact("Files", res.attachments.length + (res.attachments.length === 1 ? " file" : " files")); }

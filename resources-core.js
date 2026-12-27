@@ -10,7 +10,7 @@
   var DATA = window.SITE_RESOURCES || { categories: [], items: [] };
   var me = document.currentScript;
   var ROOT = me && me.src ? me.src.replace(/[^\/]*$/, "") : "/";
-  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var DATE_RE = /^\d{4}-\d{2}(-\d{2})?$/;   // the day is optional: "2026-05" shows as May 2026
 
   var categories = (DATA.categories || []).slice();
   var catById = {};
@@ -35,8 +35,8 @@
     if (seen[id]) { problems.push("duplicate id"); }
     if (!r.title) { problems.push("missing title"); }
     if (!catById[r.category]) { problems.push("unknown category \"" + r.category + "\""); }
-    if (!DATE_RE.test(r.publishedAt || "")) { problems.push("publishedAt must be YYYY-MM-DD"); }
-    if (r.updatedAt && !DATE_RE.test(r.updatedAt)) { problems.push("updatedAt must be YYYY-MM-DD"); }
+    if (!DATE_RE.test(r.publishedAt || "")) { problems.push("publishedAt must be YYYY-MM-DD or YYYY-MM"); }
+    if (r.updatedAt && !DATE_RE.test(r.updatedAt)) { problems.push("updatedAt must be YYYY-MM-DD or YYYY-MM"); }
     if (problems.length) {
       if (window.console) { console.warn("[resources] item " + (i + 1) + " (" + (id || "no id") + ") skipped: " + problems.join(", ")); }
       return;
@@ -94,8 +94,8 @@
   function formatDate(iso) {
     if (!DATE_RE.test(iso || "")) { return ""; }
     var p = iso.split("-");
-    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-    try { return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); }
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +(p[2] || 1)));
+    try { return d.toLocaleDateString("en-US", p[2] ? { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" } : { year: "numeric", month: "long", timeZone: "UTC" }); }
     catch (e) { return iso; }
   }
 

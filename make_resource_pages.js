@@ -63,8 +63,8 @@ ITEMS.forEach((r, n) => {
   seen.add(r.id);
   if (!r.title) { fatal(id, "missing title"); }
   if (!CATS.has(r.category)) { fatal(id, "unknown category \"" + r.category + "\""); }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.publishedAt || "")) { fatal(id, "publishedAt must be YYYY-MM-DD"); }
-  if (r.updatedAt && !/^\d{4}-\d{2}-\d{2}$/.test(r.updatedAt)) { fatal(id, "updatedAt must be YYYY-MM-DD"); }
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(r.publishedAt || "")) { fatal(id, "publishedAt must be YYYY-MM-DD or YYYY-MM"); }
+  if (r.updatedAt && !/^\d{4}-\d{2}(-\d{2})?$/.test(r.updatedAt)) { fatal(id, "updatedAt must be YYYY-MM-DD or YYYY-MM"); }
   if (r.status !== "published" && r.status !== "draft") { wrn(id, "status should be \"draft\" or \"published\" (treated as draft)"); }
   if (r.layout && r.layout !== "article" && r.layout !== "wide") { wrn(id, "layout should be \"article\" or \"wide\""); }
   if (!r.summary) { wrn(id, "no summary (used on cards and as the page description)"); }
