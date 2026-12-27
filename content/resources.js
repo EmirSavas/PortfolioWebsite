@@ -113,7 +113,7 @@ window.SITE_RESOURCES = {
       updatedAt: "",
       tags: ["Game Design", "GDD", "Hybrid-casual", "AI Tools"],
       keywords: ["Game Design Document", "Kickoff", "Dock", "Shooter", "Tank Enemies", "Hidden Shooters", "Linked Shooters", "Turkish"],
-      coverImage: "assets/resources/blast-defence-gdd/cover.webp",
+      coverImage: "assets/resources/blast-defence-gdd/cover-2.webp",
       status: "published",
       layout: "article",
       relatedProjectIds: ["blast-defence"],
