@@ -710,14 +710,19 @@
     setTimeout(done, 180);
   }
 
-  /* Navbar button (home page and project pages) */
+  /* Navbar search field (a button that looks like an input; opens the overlay with the cursor ready) */
   function addNavButton() {
     var bar = document.getElementById("topbar");
     if (!bar || document.getElementById("gs-open")) { return; }
     var btn = el("button", {
       type: "button", class: "gs-btn", id: "gs-open", "aria-label": "Search (" + (isMac ? "⌘" : "Ctrl") + " K)",
       title: "Search (" + (isMac ? "⌘" : "Ctrl+") + "K)", "aria-haspopup": "dialog"
-    }, [svg("search")]);
+    }, [
+      svg("search"),
+      el("span", { class: "gs-btn-text gs-btn-long", text: "Search projects, skills, experience..." }),
+      el("span", { class: "gs-btn-text gs-btn-short", text: "Search..." }),
+      el("kbd", { "aria-hidden": "true", text: isMac ? "⌘ K" : "Ctrl K" })
+    ]);
     btn.addEventListener("click", function () { openSearch(btn); });
     var toggle = document.getElementById("nav-toggle");
     bar.insertBefore(btn, toggle || null);
