@@ -102,6 +102,58 @@ window.SITE_RESOURCES = {
         { type: "paragraph", text: "The core structure changed very little during development. The game grew on top of this foundation, starting with the more detailed Game Design Document developed in the following phase." }
       ],
       series: ""
+    },
+    {
+      id: "blast-defence-gdd",
+      title: "Blast Defence — Game Design Document",
+      subtitle: "Game Design & Documentation",
+      category: "design-documents",
+      summary: "How the Blast Defence idea became a clear set of rules, so the whole team could picture the same game before kickoff.",
+      publishedAt: "2026-06",
+      updatedAt: "",
+      tags: ["Game Design", "GDD", "Hybrid-casual", "AI Tools"],
+      keywords: ["Game Design Document", "Kickoff", "Dock", "Shooter", "Tank Enemies", "Hidden Shooters", "Linked Shooters", "Turkish"],
+      coverImage: "assets/resources/blast-defence-gdd/cover.webp",
+      status: "published",
+      layout: "article",
+      relatedProjectIds: ["blast-defence"],
+      attachments: [
+        { id: "gdd", title: "Game Design Document · Version 1", file: "assets/resources/blast-defence-gdd/blast-defence-gdd-v1.pdf",
+          type: "pdf", description: "In Turkish", size: "", downloadable: true, previewable: true }
+      ],
+      blocks: [
+        { type: "paragraph", text: "After the initial concept, Blast Defence moved into a more detailed design phase. The Game Idea document introduced the concept. This one had to explain the game itself: how it is played, what it includes, and what makes it challenging." },
+        { type: "paragraph", text: "I created it to show the whole team the game I had in mind as clearly as possible, and to start the project's kickoff." },
+        { type: "link", resource: "blast-defence-concept" },
+
+        { type: "heading", text: "01 — How the Game Works", level: 2 },
+        { type: "paragraph", text: "The player defends against waves of colored stickman enemies by choosing which shooters to bring into play. The GDD turned that idea into clear rules:" },
+        { type: "list", items: [
+          "**Shooters:** They fire automatically, but only at enemies of their own color. Their ammunition is limited and they disappear when it runs out, so every shooter is a resource.",
+          "**Pull & deck:** Shooters wait in lines, and only the one at the front of each line can be selected. To reach a shooter further back, the player has to use the ones in front of it first.",
+          "**Dock:** Selected shooters go into a dock with five slots. When the dock is full, no new shooter can be taken.",
+          "**Enemies:** They arrive in waves and keep moving toward the player. If they reach the defence line, the level is lost."
+        ] },
+        { type: "paragraph", text: "The difficulty comes from the limited dock and the fixed order working together. The player has to answer the enemies on screen while planning for the next wave. Later levels add more colors, denser waves, and special enemy types." },
+        { type: "heading", text: "Obstacles", level: 3 },
+        { type: "list", items: [
+          "**Tank Enemies:** They need several hits, and a number on them shows how many.",
+          "**Hidden Shooters:** Their color stays hidden behind a question mark until they reach the front of the line, so the player has to take a risk.",
+          "**Linked Shooters:** Two shooters are tied together. They can only be selected when both are at the front and the dock has enough empty slots."
+        ] },
+
+        { type: "heading", text: "02 — The Document", level: 2 },
+        { type: "paragraph", text: "Because this document was more detailed than the first one, the team asked me to write it in Turkish. The original is below, and the section above covers its main points in English." },
+        { type: "pdf", attachmentId: "gdd", caption: "" },
+
+        { type: "heading", text: "03 — Design Approach", level: 2 },
+        { type: "paragraph", text: "I drew basic sketches myself to explain specific mechanics, and used AI tools to turn ideas into visuals that show how the game could look. Screenshots from existing games are included as references." },
+        { type: "paragraph", text: "One of the most valuable parts of the document was the conversation it opened. With the rules written down, we could go beyond the idea and discuss the more technical side of the game as a team." },
+
+        { type: "heading", text: "04 — Outcome", level: 2 },
+        { type: "paragraph", text: "The GDD gave the team one shared picture of Blast Defence and became the starting point for the project's kickoff." }
+      ],
+      series: ""
     }
   ]
 };
