@@ -86,7 +86,7 @@ window.SITE = {
         toolkitLabel: "Toolkit",
         toolkit: ["Unity", "Jira", "Tiled", "Unreal Engine 4", "Google Sheets", "Google Docs", "Google Slides", "Firebase", "Google Analytics", "Machinations", "AI Tools"],
         expertiseLabel: "Areas of expertise",
-        expertise: ["Product Strategy", "Game Design", "Level Design", "Prototyping", "Economy & Progression", "KPI Analysis", "A/B Testing", "LiveOps", "Production Planning", "Player Experience"]
+        expertise: ["Product Strategy", "Game Design", "Level Design", "Prototyping", "Economy & Progression", "KPI Analysis", "A/B Testing", "Remote Config", "LiveOps", "Production Planning", "Player Experience"]
       },
       how: {
         label: "How I work",
@@ -490,7 +490,7 @@ window.SITE = {
             { label: "App Store", url: "https://apps.apple.com/tr/app/blast-defence/id6767702858?l=tr" },
             { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.ThreeDinozGames.BlastDefence" }
           ], // a link with an empty url is hidden automatically
-          tools: ["Unity", "Firebase", "Google Analytics", "Jira", "AI Tools", "LiveOps", "Google Workspace (Sheets, Docs, Slides)"] // the Technologies & Tools box is hidden when this is empty
+          tools: ["Unity", "Firebase", "Remote Config", "Google Analytics", "Jira", "AI Tools", "LiveOps", "Google Workspace (Sheets, Docs, Slides)"] // the Technologies & Tools box is hidden when this is empty
         },
         {
           id: "lift-rush",
@@ -557,7 +557,7 @@ window.SITE = {
             { label: "Gameplay video", url: "" },
             { label: "CPI video", url: "" }
           ], // a link with an empty url is hidden automatically
-          tools: ["Unity", "Firebase", "Google Analytics", "Jira", "AI Tools", "Google Workspace (Sheets, Docs, Slides)"] // the Technologies & Tools box is hidden when this is empty
+          tools: ["Unity", "Firebase", "Remote Config", "Google Analytics", "Jira", "AI Tools", "Google Workspace (Sheets, Docs, Slides)"] // the Technologies & Tools box is hidden when this is empty
         },
         {
           id: "royal-words",
@@ -591,7 +591,7 @@ window.SITE = {
             { label: "App Store", url: "https://apps.apple.com/tr/app/royal-words-puzzle/id6758092025?l=tr" },
             { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DinozGames.RoyalWords&hl=tr" }
           ], // a link with an empty url is hidden automatically; store badges appear under Tools & Workflow
-          tools: ["Unity", "Firebase", "Google Analytics", "Jira", "AI Tools", "LiveOps", "Google Workspace (Sheets, Docs, Slides)", "A/B Testing"] // the Technologies & Tools box is hidden when this is empty
+          tools: ["Unity", "Firebase", "Remote Config", "Google Analytics", "Jira", "AI Tools", "LiveOps", "Google Workspace (Sheets, Docs, Slides)", "A/B Testing"] // the Technologies & Tools box is hidden when this is empty
         },
         {
           id: "move-it-all",
