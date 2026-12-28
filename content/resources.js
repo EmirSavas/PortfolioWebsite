@@ -42,7 +42,7 @@
     { type: "callout", tone: "info", title: "Optional", text: "..." }      // tone: info, tip, warning, insight
     { type: "divider" }
     { type: "image", src: "assets/resources/<id>/shot.webp", alt: "What it shows", caption: "", credit: "", width: "normal" }  // or "wide"
-    { type: "gallery", layout: "grid", images: [{ src: "...", alt: "...", caption: "" }], caption: "" }   // layout: grid or carousel
+    { type: "gallery", layout: "grid", images: [{ src: "...", alt: "...", caption: "" }], caption: "" }   // layout: grid or carousel; add  shape: "portrait"  for phone screenshots (3-4 in a row)
     { type: "split", side: "left", image: { src: "...", alt: "..." }, title: "", text: ["Paragraph", "Paragraph"] }
     { type: "video", src: "assets/resources/<id>/clip.mp4", poster: "...", aspect: "16:9", caption: "", autoplay: false }
     { type: "videos", items: [{ src: "...", poster: "...", aspect: "9:16", caption: "" }, { ... }] }   // 2 or 3 videos side by side
@@ -58,7 +58,8 @@ window.SITE_RESOURCES = {
     { id: "design-documents", label: "Design Documents", icon: "doc" },
     { id: "prototypes", label: "Prototypes & Experiments", icon: "flask" },
     { id: "research", label: "Research", icon: "compass" },
-    { id: "creatives", label: "Store & Creatives", icon: "video" }
+    { id: "creatives", label: "Store & Creatives", icon: "video" },
+    { id: "liveops", label: "LiveOps & Monetization", icon: "chart" }
   ],
 
   items: [
@@ -289,6 +290,63 @@ window.SITE_RESOURCES = {
 
         { type: "heading", text: "03 — Outcome", level: 2 },
         { type: "paragraph", text: "The finished videos were published as real ads for Blast Defence. The work also gave me a simple way of working: try an idea quickly with AI, then bring the strong ones into the game." },
+        { type: "link", resource: "blast-defence-boss-fight" }
+      ],
+      series: ""
+    },
+    {
+      id: "blast-defence-liveops",
+      title: "Blast Defence — LiveOps & New Content",
+      subtitle: "LiveOps Design & Content Planning",
+      category: "liveops",
+      summary: "How I planned and designed the next steps of Blast Defence: new map themes, power-ups, a season pass, a store and an animated main menu.",
+      publishedAt: "2026-09",
+      updatedAt: "",
+      tags: ["LiveOps", "Monetization", "Game Design", "Product Management"],
+      keywords: ["Power-Up", "Booster", "Blast Pass", "Battle Pass", "Season Pass", "Store", "Shop", "IAP", "Limited Time Offer", "Main Menu", "Diorama", "Gecko Out", "Map Themes", "Leaderboard", "Rate Us", "Minigun", "Magnet", "Freeze", "Barrier"],
+      coverImage: "assets/resources/blast-defence-liveops/cover.webp",
+      status: "published",
+      layout: "article",
+      relatedProjectIds: ["blast-defence"],
+      attachments: [],
+      blocks: [
+        { type: "paragraph", text: "After Blast Defence reached good results in its metrics, we decided to keep growing the game with LiveOps and new content. I used the game's analytics reports to decide what to add next. All of the designs below are mine, and my team at the time built them." },
+
+        { type: "heading", text: "01 — New Map Themes", level: 2 },
+        { type: "paragraph", text: "At first, every level had the same blue look, so moving forward did not feel like going somewhere new. We added different map themes. The rules stay the same, but the colors and the world around the board change." },
+        { type: "gallery", layout: "grid", shape: "portrait", images: [
+          { src: "assets/resources/blast-defence-liveops/map-original.webp", alt: "Blast Defence level with the original plain blue map", caption: "**Before:** the original look" },
+          { src: "assets/resources/blast-defence-liveops/map-desert.webp", alt: "Blast Defence level on the desert map with cacti and bones", caption: "Desert" },
+          { src: "assets/resources/blast-defence-liveops/map-snow.webp", alt: "Blast Defence level on the snow map with pine trees and a snowman", caption: "Snow" },
+          { src: "assets/resources/blast-defence-liveops/map-grass.webp", alt: "Blast Defence level on the grass map with rocks and plants", caption: "Grassland" }
+        ], caption: "" },
+
+        { type: "heading", text: "02 — Power-Ups", level: 2 },
+        { type: "paragraph", text: "Power-ups give players a way out when a level gets difficult. They are always visible next to the board. When one runs out, its number turns into a plus button, so the player can get more at the moment they need it. This made them the base of the game's monetization." },
+        { type: "image", src: "assets/resources/blast-defence-liveops/power-ups.webp", alt: "The five power-ups of Blast Defence: extra dock slot, barrier, magnet, freeze and minigun", caption: "From left to right: extra dock slot, barrier, magnet, freeze and minigun. The minigun makes the shooters in the dock fire faster for a short time. Here it has run out, so it shows the plus button.", credit: "", width: "normal" },
+
+        { type: "heading", text: "03 — Pass, Store and Offers", level: 2 },
+        { type: "paragraph", text: "Next, we built the systems around the levels. Each one has its own job:" },
+        { type: "list", items: [
+          "**Blast Pass:** A season with daily rewards. The free side gives a reason to come back every day, and the premium side shows what the player could get in addition.",
+          "**Store:** One place for all bundles, such as coins with unlimited lives, or a set of every power-up.",
+          "**Limited Time Offer:** A small bundle with a countdown, shown on the main menu."
+        ] },
+        { type: "gallery", layout: "grid", shape: "portrait", images: [
+          { src: "assets/resources/blast-defence-liveops/blast-pass.webp", alt: "Blast Pass screen with free and premium daily rewards", caption: "Blast Pass" },
+          { src: "assets/resources/blast-defence-liveops/store.webp", alt: "Store screen with two starter bundles on market stalls", caption: "Store" },
+          { src: "assets/resources/blast-defence-liveops/limited-offer.webp", alt: "Limited Time Offer pop-up with unlimited lives and coins", caption: "Limited Time Offer" }
+        ], caption: "Screens from a test build. The prices are not the real ones." },
+        { type: "paragraph", text: "These are only some examples. We also added leaderboards, a share button, a Rate Us window and other small features." },
+
+        { type: "heading", text: "04 — An Animated Main Menu", level: 2 },
+        { type: "split", side: "right", image: { src: "assets/resources/blast-defence-liveops/main-menu.webp", alt: "Blast Defence main menu with an animated diorama: three shooters firing at small enemies on a stepped platform" }, title: "", text: [
+          "I did not want the main menu to be only a screen with a Play button. Inspired by *Gecko Out*, I designed a small animated diorama in the middle of it.",
+          "Shooters stand on the upper step and fire at the enemies below, so the menu explains the game without any text. It is also a small spoiler for the next level: it shows the colors, the enemy types and how many columns of shooters the player will get."
+        ] },
+
+        { type: "heading", text: "05 — Outcome", level: 2 },
+        { type: "paragraph", text: "Blast Defence grew from a set of levels into a game with its own world, economy and daily rhythm. For me, the most important part was the order of the work: first look at the data, then decide what to build." },
         { type: "link", resource: "blast-defence-boss-fight" }
       ],
       series: ""

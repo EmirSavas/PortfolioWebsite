@@ -331,7 +331,8 @@
       var carousel = b.layout === "carousel" && imgs.length > 1;
       var fig = el("figure", { class: "rp-gallery " + (carousel ? "is-carousel" : "is-grid") + (b.width === "wide" ? " is-wide" : "") });
       if (!carousel) {
-        var grid = el("ul", { class: "rp-grid", "data-n": String(Math.min(imgs.length, 3)) });
+        var grid = el("ul", { class: "rp-grid", "data-n": String(Math.min(imgs.length, b.shape === "portrait" ? 4 : 3)) });
+        if (b.shape === "portrait") { grid.classList.add("is-portrait"); }
         imgs.forEach(function (x, i) {
           grid.appendChild(el("li", { class: "rp-media" }, [zoomable(img(x.src, x.alt), items, i), x.caption ? el("p", { class: "rp-grid-cap" }, [inline(x.caption)]) : null]));
         });
