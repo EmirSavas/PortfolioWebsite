@@ -43,7 +43,6 @@
     back: S('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
     arrow: S('<path d="M5 12h14M13 6l6 6-6 6"/>'),
     calendar: S('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>'),
-    clock: S('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>'),
     refresh: S('<path d="M20 11a8 8 0 0 0-14.500-4.500M4 4v4h4M4 13a8 8 0 0 0 14.500 4.500M20 20v-4h-4"/>'),
     game: S('<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M7.500 10.500v4M5.500 12.500h4"/>'),
     download: S('<path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/>'),
@@ -148,10 +147,6 @@
     return frag;
   }
   function plainText(t) { return String(t || "").replace(/\*\*|\*|`/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"); }
-
-  /* ---------- word count (reading time) ---------- */
-  var words = 0;
-  function count(t) { if (Array.isArray(t)) { t.forEach(count); return; } if (t) { words += plainText(t).split(/\s+/).filter(Boolean).length; } }
 
   /* ---------- attachments ---------- */
   var attById = {};
@@ -267,7 +262,6 @@
     (items || []).forEach(function (it) {
       var text = typeof it === "string" ? it : it && it.text;
       var sub = it && typeof it === "object" ? it.items : null;
-      count(text);
       var li = el("li", null, [inline(text || "")]);
       if (sub && sub.length) { li.appendChild(list(sub, it.ordered === true || (it.ordered !== false && ordered))); }
       l.appendChild(li);
@@ -283,11 +277,10 @@
   var lazyVideos = [];
 
   var BLOCKS = {
-    paragraph: function (b) { count(b.text); return b.text ? el("p", { class: "rp-p" }, [inline(b.text)]) : null; },
+    paragraph: function (b) { return b.text ? el("p", { class: "rp-p" }, [inline(b.text)]) : null; },
 
     heading: function (b) {
       if (!b.text) { return null; }
-      count(b.text);
       var level = Number(b.level) === 3 ? 3 : 2;
       var id = uniqueId(b.id ? slugify(b.id) : slugify(b.text));
       var h = el("h" + level, { class: "rp-h rp-h" + level, id: id }, [inline(b.text)]);
@@ -302,7 +295,6 @@
 
     quote: function (b) {
       if (!b.text) { return null; }
-      count(b.text);
       return el("figure", { class: "rp-quote" }, [
         el("blockquote", null, [paragraphs(b.text)]),
         b.cite || b.attribution ? el("figcaption", null, [inline(b.cite || b.attribution)]) : null
@@ -311,7 +303,6 @@
 
     callout: function (b) {
       var tone = /^(info|tip|warning|insight)$/.test(b.tone) ? b.tone : "info";
-      count(b.title); count(b.text);
       return el("aside", { class: "rp-callout", "data-tone": tone, role: "note" }, [
         el("span", { class: "rp-callout-ico", "aria-hidden": "true" }, [svg(tone)]),
         el("div", { class: "rp-callout-body" }, [
@@ -397,7 +388,6 @@
 
     split: function (b) {
       var im = b.image || {};
-      count(b.title); count(b.text);
       var item = { src: R.asset(im.src), alt: im.alt || "", caption: im.caption || "" };
       return el("div", { class: "rp-split" + (b.side === "right" ? " is-right" : "") }, [
         im.src ? el("figure", { class: "rp-figure rp-split-media" }, [el("div", { class: "rp-media" }, [zoomable(img(im.src, im.alt), [item], 0)]), caption(im.caption, im.credit)]) : null,
@@ -425,6 +415,13 @@
       lastSrc.addEventListener("error", function () { frame.classList.add("is-missing"); v.replaceWith(missing("Video")); });
       lazyVideos.push({ v: v, autoplay: autoplay });
       return el("figure", { class: "rp-figure rp-video-fig" + (b.width === "wide" ? " is-wide" : "") }, [frame, caption(b.caption, b.credit)]);
+    },
+
+    /* two or three videos side by side (stacked on phones) */
+    videos: function (b) {
+      var figs = (b.items || []).map(function (it) { return it ? BLOCKS.video(it) : null; }).filter(Boolean);
+      if (!figs.length) { return null; }
+      return el("div", { class: "rp-videos" + (b.width === "wide" ? " is-wide" : ""), "data-count": String(Math.min(figs.length, 3)) }, figs);
     },
 
     pdf: function (b) {
@@ -460,7 +457,7 @@
       var body = el("tbody");
       rows.forEach(function (r) {
         var row = el("tr");
-        r.forEach(function (c, i) { count(String(c)); row.appendChild(el(i === 0 && b.rowHeaders ? "th" : "td", i === 0 && b.rowHeaders ? { scope: "row" } : null, [inline(c === null || c === undefined ? "" : String(c))])); });
+        r.forEach(function (c, i) { row.appendChild(el(i === 0 && b.rowHeaders ? "th" : "td", i === 0 && b.rowHeaders ? { scope: "row" } : null, [inline(c === null || c === undefined ? "" : String(c))])); });
         body.appendChild(row);
       });
       t.appendChild(body);
@@ -534,8 +531,6 @@
   });
 
   /* ---------- page head ---------- */
-  count(res.title); count(res.summary);
-  var minutes = Math.max(1, Math.round(words / 220));
   document.title = res.title + " | Resources | Emir Savaş";
 
   function dateEl(iso, prefix) {
@@ -556,15 +551,10 @@
     el("h1", { class: "rp-title", text: res.title }),
     res.subtitle ? el("p", { class: "rp-subtitle", text: res.subtitle }) : null,
     res.summary ? el("p", { class: "rp-summary", text: res.summary }) : null,
-    el("div", { class: "rp-facts-row" }, [
-      res.updatedAt && res.updatedAt !== res.publishedAt ? dateEl(res.updatedAt, "Updated") : null,
-      words > 120 ? el("span", { class: "rp-date" }, [svg("clock"), minutes + " min read"]) : null
-    ]),
+    res.updatedAt && res.updatedAt !== res.publishedAt ? el("div", { class: "rp-facts-row" }, [dateEl(res.updatedAt, "Updated")]) : null,
     res.tags.length ? el("ul", { class: "rs-tags rp-tags", "aria-label": "Tags" }, res.tags.map(function (t) { return el("li", { text: t }); })) : null,
     projChips
   ]);
-  var factsRow = head.querySelector(".rp-facts-row");
-  if (!factsRow.children.length) { factsRow.remove(); }
 
   var cover = null;
   if (res.coverImage) {
@@ -598,7 +588,6 @@
     fact("Category", res.categoryLabel);
     fact(res.publishedAt.length > 7 ? "Published" : "Date", R.formatDate(res.publishedAt));
     if (res.updatedAt && res.updatedAt !== res.publishedAt) { fact("Updated", R.formatDate(res.updatedAt)); }
-    fact("Reading time", minutes + " min");
     if (res.attachments.length) { fact("Files", res.attachments.length + (res.attachments.length === 1 ? " file" : " files")); }
     if (res.relatedProjects.length) {
       fact("Projects", el("span", { class: "rp-facts-links" }, res.relatedProjects.map(function (p) { return el("a", { href: p.url, text: p.title }); })));

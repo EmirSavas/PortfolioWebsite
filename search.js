@@ -298,6 +298,7 @@
           case "gallery": each([b.title, b.caption], out); (b.images || []).forEach(function (im) { img(im, out); }); break;
           case "split": each([b.title, b.text], out); img(b.image, out); break;
           case "video": each([b.title, b.caption, b.description], out); break;
+          case "videos": (b.items || []).forEach(function (v) { if (v) { each([v.title, v.caption, v.description], out); } }); break;
           case "pdf": each([b.title, b.caption], out); break;
           case "files": each(b.title, out); break;
           case "table":

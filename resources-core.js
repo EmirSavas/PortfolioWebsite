@@ -1,7 +1,7 @@
 /*
   RESOURCES – CORE
   ----------------
-  The one place that reads content/resources.js. Everything else (the /resources/ page, the footer link and,
+  The one place that reads content/resources.js. Everything else (the /resources/ page, and,
   in later phases, the homepage, project pages and Global Search) asks this file for resources, so the rules
   (only published, newest first, one featured, stable URLs) live in a single spot.
 */
@@ -82,6 +82,7 @@
       subtitle: r.subtitle || "",
       layout: r.layout === "wide" ? "wide" : "article",
       blocks: Array.isArray(r.blocks) ? r.blocks.slice() : [],
+      videoCount: (Array.isArray(r.blocks) ? r.blocks : []).reduce(function (n, b) { return n + (!b ? 0 : b.type === "video" ? 1 : b.type === "videos" ? (b.items || []).length : 0); }, 0),
       series: r.series || "",
       url: ROOT + "resources/" + id + "/"
     });
@@ -127,16 +128,4 @@
     forProject: function (projectId) { return published.filter(function (r) { return r.relatedProjects.some(function (p) { return p.id === projectId; }); }); },
     formatDate: formatDate
   };
-
-  /* Footer entry point (home page): a "Resources" link, shown only once something is published */
-  var foot = document.querySelector(".ct-foot");
-  if (foot && published.length && !document.getElementById("ct-resources")) {
-    var a = document.createElement("a");
-    a.className = "ct-tag ct-res";
-    a.id = "ct-resources";
-    a.href = ROOT + "resources/";
-    a.textContent = "Resources";
-    var back = document.getElementById("ct-tag");
-    foot.insertBefore(a, back || null);
-  }
 })();

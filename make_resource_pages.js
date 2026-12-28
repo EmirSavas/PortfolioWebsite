@@ -97,6 +97,13 @@ ITEMS.forEach((r, n) => {
         b.images.forEach((im, k) => { if (!im || !im.src) { err(id, where + " image " + (k + 1) + ": needs src"); return; } fileOk(id, where, im.src); if (!im.alt) { wrn(id, where + " image " + (k + 1) + ": add alt text"); } });
         break;
       case "split": if (!b.image || !b.image.src) { err(id, where + ": needs image.src"); } else { fileOk(id, where, b.image.src); if (!b.image.alt) { wrn(id, where + ": add image alt text"); } } if (!b.text) { wrn(id, where + ": no text"); } break;
+      case "videos":
+        if (!Array.isArray(b.items) || !b.items.length) { err(id, where + ": needs items"); break; }
+        b.items.forEach((v, k) => {
+          if (!v || !v.src) { err(id, where + " video " + (k + 1) + ": needs src"); return; }
+          [].concat(v.src).forEach(s => fileOk(id, where, s)); fileOk(id, where + " poster", v.poster);
+        });
+        break;
       case "video": {
         const srcs = Array.isArray(b.src) ? b.src : [b.src];
         if (!srcs.filter(Boolean).length) { err(id, where + ": needs src"); }

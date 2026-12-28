@@ -58,7 +58,7 @@
   }
   /* "Video" label: shown when the resource has a video on its page */
   function videoInfo(r) {
-    var n = (r.blocks || []).filter(function (b) { return b && b.type === "video"; }).length;
+    var n = r.videoCount;
     return n ? el("span", { class: "lr-badge lr-attach" }, [svg("video"), n === 1 ? "Video" : n + " videos"]) : null;
   }
 

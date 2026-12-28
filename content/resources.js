@@ -45,6 +45,7 @@
     { type: "gallery", layout: "grid", images: [{ src: "...", alt: "...", caption: "" }], caption: "" }   // layout: grid or carousel
     { type: "split", side: "left", image: { src: "...", alt: "..." }, title: "", text: ["Paragraph", "Paragraph"] }
     { type: "video", src: "assets/resources/<id>/clip.mp4", poster: "...", aspect: "16:9", caption: "", autoplay: false }
+    { type: "videos", items: [{ src: "...", poster: "...", aspect: "9:16", caption: "" }, { ... }] }   // 2 or 3 videos side by side
     { type: "pdf", attachmentId: "deck", caption: "" }                      // full PDF viewer, PDF must be in attachments
     { type: "files", title: "Downloads", attachments: ["deck"] }           // download cards
     { type: "table", headers: ["Level", "Moves"], rows: [["1", "20"]], caption: "" }
@@ -239,6 +240,56 @@ window.SITE_RESOURCES = {
 
         { type: "heading", text: "04 — Outcome", level: 2 },
         { type: "paragraph", text: "The Boss Fight went from an idea to a playable part of Blast Defence. The concept boards made the rules clear before development, and the video gave a quick picture of how the feature could be advertised." }
+      ],
+      series: ""
+    },
+    {
+      id: "blast-defence-marketing",
+      title: "Blast Defence — Marketing Creatives",
+      subtitle: "Creative Strategy & AI Production",
+      category: "creatives",
+      summary: "How I made ads for Blast Defence: AI-made videos, and an AI idea that we rebuilt with real gameplay by changing the game for the ad.",
+      publishedAt: "2026-08",
+      updatedAt: "",
+      tags: ["Marketing", "AI Tools", "Ad Creatives", "Creative Direction"],
+      keywords: ["Satisfaction", "Satisfying", "User Acquisition", "UA", "Video Ads", "Generative AI", "Gameplay Ads", "Frustration", "Fail Ads"],
+      coverImage: "assets/resources/blast-defence-marketing/cover.webp",
+      status: "published",
+      layout: "article",
+      relatedProjectIds: ["blast-defence"],
+      attachments: [],
+      blocks: [
+        { type: "paragraph", text: "For Blast Defence, I also worked on the ads. I looked for ideas in two ways: making videos with AI, and building ads around the real game. In the best case, the two came together: an idea started as an AI video and ended as real gameplay." },
+
+        { type: "heading", text: "01 — Ads Made with AI", level: 2 },
+        { type: "paragraph", text: "AI let me show the game from angles it does not have. The camera follows the ball out of the shooter, the enemies break into pieces, and the Tank Enemy fills the screen. Both videos are 15 seconds long and close with the game's logo and the store buttons." },
+        { type: "videos", items: [
+          { src: "assets/resources/blast-defence-marketing/ai-ad.mp4", poster: "assets/resources/blast-defence-marketing/ai-ad-poster.webp", aspect: "9:16", caption: "**Fully AI:** every scene is generated." },
+          { src: "assets/resources/blast-defence-marketing/hybrid-ad.mp4", poster: "assets/resources/blast-defence-marketing/hybrid-ad-poster.webp", aspect: "9:16", caption: "**AI and gameplay:** an AI opening, then a real level from the game." }
+        ] },
+
+        { type: "heading", text: "02 — From an AI Idea to Real Gameplay", level: 2 },
+        { type: "paragraph", text: "The second direction was satisfaction: ads that are simply enjoyable to watch. I first made a short AI reference to show the feeling I wanted. Tight, colorful rows of enemies walk in and get cleared line by line." },
+        { type: "video", src: "assets/resources/blast-defence-marketing/satisfaction-reference.mp4", poster: "assets/resources/blast-defence-marketing/satisfaction-reference-poster.webp", aspect: "9:16", caption: "The AI reference. It is not real gameplay.", autoplay: false },
+
+        { type: "heading", text: "Changing the Game for the Ad", level: 3 },
+        { type: "paragraph", text: "A normal level could not create this feeling, so I had special versions of the game prepared for these videos:" },
+        { type: "list", items: [
+          "**More ammunition:** Each shooter starts with 100 shots, instead of the few shots it has in a normal level.",
+          "**A full dock:** Five shooters in five colors fire at the same time.",
+          "**Crowded waves:** Enemies arrive in tight rows, so the screen is always full of color."
+        ] },
+
+        { type: "heading", text: "The Result", level: 3 },
+        { type: "paragraph", text: "Both videos below were recorded in the real game. The first one stays close to the reference. The second one takes the idea further, with Tank Enemies and bosses that keep getting bigger until one of them reaches the dock. It ends with a failed level on purpose. This small frustration makes viewers feel they could do better, and want to try it themselves." },
+        { type: "videos", items: [
+          { src: "assets/resources/blast-defence-marketing/satisfaction-ad-1.mp4", poster: "assets/resources/blast-defence-marketing/satisfaction-ad-1-poster.webp", aspect: "9:16", caption: "**Color rows:** the reference, rebuilt in the game." },
+          { src: "assets/resources/blast-defence-marketing/satisfaction-ad-2.mp4", poster: "assets/resources/blast-defence-marketing/satisfaction-ad-2-poster.webp", aspect: "9:16", caption: "**Growing bosses:** a later version, with a planned fail at the end." }
+        ] },
+
+        { type: "heading", text: "03 — Outcome", level: 2 },
+        { type: "paragraph", text: "The finished videos were published as real ads for Blast Defence. The work also gave me a simple way of working: try an idea quickly with AI, then bring the strong ones into the game." },
+        { type: "link", resource: "blast-defence-boss-fight" }
       ],
       series: ""
     }
