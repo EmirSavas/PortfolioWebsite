@@ -43,7 +43,11 @@
   s.setAttribute("data-do-not-track", "true");                     // respects the browser's Do Not Track setting
   s.setAttribute("data-before-send", "__umamiBeforeSend");         // bot filter above
   s.onload = function () { queue.splice(0).forEach(function (q) { send(q[0], q[1]); }); };
-  document.head.appendChild(s);
+  // Chrome sometimes loads a page in secret while the address is still being typed ("prerendering").
+  // Nothing is counted until the page is really opened, so a visit in Umami is always a page somebody opened.
+  if (document.prerendering) {
+    document.addEventListener("prerenderingchange", function () { document.head.appendChild(s); }, { once: true });
+  } else { document.head.appendChild(s); }
 
   var path = location.pathname;
   var m = path.match(/projects\/([^/]+)/);
@@ -57,11 +61,14 @@
     if (ref) { send("campaign_visit", { ref: ref.slice(0, 60) }); }
   } catch (e) { /* ignore */ }
 
+  var movingOn = false;
+
   /* Clicks. One delegated listener covers buttons that are built by script after load. */
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest ? ev.target.closest("a, button") : null;
     if (!t) { return; }
     var href = t.getAttribute("href") || "";
+    if (t.tagName === "A" && t.host === location.host && t.target !== "_blank" && t.pathname !== location.pathname) { movingOn = true; } // another page of this site: not a quick exit
     var label = (t.getAttribute("aria-label") || t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
 
     if (t.matches(".hero .btn-primary")) { return send("cta_view_projects"); }
@@ -113,10 +120,10 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* Time on page as milestones (like scroll depth): "reached 10s", "reached 30s"...
+  /* Time on page as milestones (like scroll depth): "reached 3s", "reached 10s"...
      Each one is sent once per page view, while the visitor is still on the page, so nothing is lost when they leave
      and nobody is counted twice. Only time with the tab actually visible counts. */
-  var MILESTONES = [[10, "10s"], [30, "30s"], [60, "1min"], [180, "3min"], [300, "5min"]];
+  var MILESTONES = [[3, "3s"], [10, "10s"], [30, "30s"], [60, "1min"], [180, "3min"], [300, "5min"]];
   var visible = 0, since = document.visibilityState === "visible" ? Date.now() : 0, next = 0, tick = 0;
   function check() {
     var ms = visible + (since ? Date.now() - since : 0);
@@ -131,5 +138,20 @@
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") { if (since) { visible += Date.now() - since; since = 0; } }
     else if (!since) { since = Date.now(); }
+    if (since && inBackground) { inBackground = false; send("background_tab_seen", { page: page }); }
+  });
+
+  /* Very short or empty visits, explained:
+     - opened_in_background: the page was opened in a tab nobody was looking at (background_tab_seen follows if they switch to it)
+     - quick_exit: they left the site in under 10 seconds. Says how many seconds the page was on screen and how far down they got */
+  var inBackground = document.visibilityState === "hidden" && !document.prerendering;
+  if (inBackground) { send("opened_in_background", { page: page }); }
+  var exitSent = false;
+  window.addEventListener("pagehide", function () {
+    var ms = visible + (since ? Date.now() - since : 0);
+    if (exitSent || movingOn || ms >= 10000) { return; }
+    exitSent = true;
+    var sec = Math.round(ms / 1000);
+    send("quick_exit", { page: page, seconds: sec, depth: maxDepth, page_seconds: page + " " + sec + "s" });
   });
 })();
